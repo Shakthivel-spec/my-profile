@@ -42,7 +42,7 @@ function useLoadProgress() {
   return { value, label: pending && !finished ? pending.wait : 'Ready', complete: target >= 100 };
 }
 
-function SjLogo({ progress, reduce }) {
+function SLogo({ progress, reduce }) {
   const arc = useTransform(progress, (v) => v / 100);
   const draw = (delay) => (reduce ? { initial: { pathLength: 1 } } : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.9, delay, ease: 'easeInOut' } });
   return html`<div className="sj" style=${{ '--s': '132px' }}>
@@ -55,8 +55,9 @@ function SjLogo({ progress, reduce }) {
       <${motion.circle} cx="60" cy="60" r="52" strokeWidth="4" strokeLinecap="butt" style=${{ pathLength: arc, stroke: 'var(--accent)' }} />
     </svg>
     <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style=${{ width: '56%', height: '56%', position: 'relative' }}>
-      <${motion.path} d="M47 33C47 22 18 22 18 37C18 51 47 47 47 63C47 78 16 78 16 64" stroke="#f4f2ec" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.15)} />
-      <${motion.path} d="M66 28H90M80 28V62C80 79 58 80 55 65" style=${{ stroke: 'var(--accent)' }} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.6)} />
+      <g transform="translate(50 50) scale(1.7) translate(-31.5 -51)">
+        <${motion.path} d="M47 33C47 22 18 22 18 37C18 51 47 47 47 63C47 78 16 78 16 64" style=${{ stroke: 'var(--accent)' }} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.15)} />
+      </g>
     </svg>
   </div>`;
 }
@@ -89,7 +90,7 @@ export function Splash() {
       initial=${{ opacity: 1, scale: 1, filter: 'blur(0px)' }} animate=${{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit=${{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }} transition=${{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}>
       <button type="button" className="splash-skip glass" onClick=${leave}>Skip</button>
       <div className="splash-stage">
-        <${OrbitLoader} size="lg"><${SjLogo} progress=${value} reduce=${reduce} /><//>
+        <${OrbitLoader} size="lg"><${SLogo} progress=${value} reduce=${reduce} /><//>
         <div className="splash-meta">
           <div className="splash-pct"><${motion.span}>${pct}<//><small>%</small></div>
           <div className="splash-label"><span>${label}</span><${LoadingDots} /></div>
