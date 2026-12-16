@@ -5,350 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shakthivel &bull; Full-Stack Software Developer</title>
 <meta name="description" content="Shakthivel, Software Developer with 5+ years of experience in PHP / Laravel, Node.js, React and React Native. Based in Chennai, India.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#07060d">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://shakthivel-spec.github.io/my-profile/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%232f5d3a'/%3E%3Ctext x='50' y='67' font-size='58' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%236d28d9'/%3E%3Ctext x='50' y='66' font-size='44' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-  :root {
-    --bg: #ffffff; --bg2: #f3f7ee;
-    --ink: #33271c; --muted: #76684f;
-    --green: #2f5d3a; --green2: #4f8a54; --leaf: #7fae6d; --sage: #a8c686; --mint: #e4efd5;
-    --brown: #6b4a2f; --caramel: #8f6a47; --sand: #d9c3a5;
-    --line: rgba(47,93,58,.14);
-    --grad-g: linear-gradient(145deg, #86b873 0%, #3f7447 55%, #2f5d3a 100%);
-    --grad-b: linear-gradient(145deg, #b48a62 0%, #8f6a47 55%, #6b4a2f 100%);
-    --grad-t: linear-gradient(120deg, #5b9a5c 0%, #2f5d3a 55%, #6b4a2f 100%);
-    /* claymorphism */
-    --clay: 14px 14px 30px rgba(47,93,58,.15), -10px -10px 26px rgba(255,255,255,1), inset 3px 3px 7px rgba(255,255,255,1), inset -6px -6px 12px rgba(47,93,58,.06);
-    --clay-sm: 8px 8px 18px rgba(47,93,58,.15), -6px -6px 14px rgba(255,255,255,1), inset 2px 2px 5px rgba(255,255,255,1), inset -4px -4px 8px rgba(47,93,58,.07);
-    --clay-in: inset 6px 6px 12px rgba(47,93,58,.14), inset -6px -6px 12px rgba(255,255,255,1);
-    --clay-g: 10px 12px 22px rgba(47,93,58,.4), -4px -4px 12px rgba(255,255,255,.7), inset 3px 3px 7px rgba(255,255,255,.45), inset -5px -6px 10px rgba(20,50,28,.35);
-    /* glassmorphism */
-    --glass-bg: rgba(255,255,255,.38); --glass-bd: 1px solid rgba(255,255,255,.7);
-    --glass-sh: 0 26px 50px -26px rgba(47,93,58,.4), inset 0 1px 0 rgba(255,255,255,.85);
-    --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --max: 1200px;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--bg); scrollbar-width: thin; scrollbar-color: #4f8a54 #e8f0e0; }
-  ::-webkit-scrollbar { width: 14px; }
-  ::-webkit-scrollbar-track { background: #e8f0e0; box-shadow: inset 2px 0 4px rgba(107,74,47,.15); }
-  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #86b873, #3f7447); border-radius: 14px; border: 3px solid #e8f0e0; box-shadow: inset 1px 1px 2px rgba(255,255,255,.5); }
-  body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
-  ul { list-style: none; }
-  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
-  :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; border-radius: 10px; }
-  .gt { background: var(--grad-t); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .glass { background: var(--glass-bg); border: var(--glass-bd); box-shadow: var(--glass-sh); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
-
-  /* ambient blobs give the glass something to blur */
-  .ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  .ambient i { position: absolute; border-radius: 50%; filter: blur(80px); animation: drift 24s ease-in-out infinite alternate; }
-  .ambient i:nth-child(1) { width: 520px; height: 520px; background: #b9dba8; top: 18%; left: -160px; opacity: .4; }
-  .ambient i:nth-child(2) { width: 480px; height: 480px; background: #e2cfb3; top: 55%; right: -140px; opacity: .45; animation-delay: -9s; }
-  .ambient i:nth-child(3) { width: 380px; height: 380px; background: #cfe5bd; bottom: -120px; left: 35%; opacity: .4; animation-delay: -15s; }
-  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,-50px) scale(1.15); } }
-  main, footer { position: relative; z-index: 1; }
-
-  /* ---------- loader ---------- */
-  .loader { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem; transition: opacity .6s ease, visibility .6s; animation: loaderOut .5s ease 3s forwards; }
-  .loader.done { opacity: 0; visibility: hidden; }
-  @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
-  .ld { position: relative; width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); box-shadow: var(--clay); }
-  .ld::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(79,138,84,0), #4f8a54 70%, #86b873);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); animation: spin 1.1s linear infinite; }
-  .ld::after { content: ''; position: absolute; inset: 20px; border-radius: 50%; box-shadow: var(--clay-in); }
-  .ld b { position: relative; z-index: 1; font-size: 2.3rem; font-weight: 800; animation: pulse 1.4s ease-in-out infinite; }
-  .ld-bar { width: 170px; height: 12px; border-radius: 12px; background: var(--bg); box-shadow: var(--clay-in); overflow: hidden; padding: 2px; }
-  .ld-bar i { display: block; height: 100%; width: 100%; border-radius: 10px; background: var(--grad-g); transform-origin: left; animation: fillbar 1.2s ease-in-out infinite; }
-  @keyframes fillbar { 0% { transform: scaleX(0); } 70% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: .25; } }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes pulse { 50% { transform: scale(1.12); opacity: .8; } }
-
-  .progress { position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 150; transform-origin: left; transform: scaleX(0); background: var(--grad-g); border-radius: 0 6px 6px 0; box-shadow: 0 2px 10px rgba(79,138,84,.6); }
-
-  /* ---------- floating glass nav ---------- */
-  .nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120; width: min(1160px, calc(100% - 28px)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .6rem .5rem .7rem; border-radius: 24px; }
-  .brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
-  .brand i { width: 42px; height: 42px; border-radius: 14px; background: var(--grad-g); color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; box-shadow: var(--clay-g); }
-  .links { position: relative; display: flex; gap: .2rem; padding: .35rem; border-radius: 999px; background: rgba(226,236,217,.8); box-shadow: var(--clay-in); }
-  .links a { position: relative; z-index: 1; padding: .5rem 1.15rem; font-size: .88rem; font-weight: 500; color: var(--muted); border-radius: 999px; transition: color .25s; }
-  .links a.on, .links a:hover { color: var(--ink); }
-  .links a.on { color: #fff; }
-  .pill { position: absolute; z-index: 0; top: .35rem; bottom: .35rem; left: 0; width: 0; border-radius: 999px; background: var(--grad-g); box-shadow: var(--clay-g); transition: transform .45s cubic-bezier(.16,1,.3,1), width .45s cubic-bezier(.16,1,.3,1); }
-  .nav-cta { display: flex; gap: .6rem; }
-  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .85rem 1.6rem; border-radius: 18px; font-weight: 600; font-size: .92rem; white-space: nowrap; transition: transform .25s, box-shadow .25s; }
-  .btn-green { background: var(--grad-g); color: #fff; box-shadow: var(--clay-g); }
-  .btn-green::after { content: ''; position: absolute; top: 0; left: -80%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: shine 4s ease-in-out infinite; }
-  @keyframes shine { 0%, 55% { left: -80%; } 100% { left: 140%; } }
-  .btn-green:hover { transform: translateY(-3px); }
-  .btn-green:active { transform: translateY(1px); box-shadow: inset 4px 4px 10px rgba(20,50,28,.45), inset -3px -3px 8px rgba(255,255,255,.2); }
-  .btn-clay { background: var(--bg); color: var(--green); box-shadow: var(--clay-sm); }
-  .btn-clay:hover { transform: translateY(-3px); }
-  .btn-clay:active { transform: translateY(1px); box-shadow: var(--clay-in); }
-  .btn-sm { padding: .6rem 1.15rem; font-size: .82rem; border-radius: 14px; }
-
-  /* ---------- section dock (desktop right / mobile bottom) ---------- */
-  .dock { position: fixed; z-index: 110; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .5rem; padding: .55rem; border-radius: 26px; }
-  .dock a { position: relative; width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; color: var(--muted); transition: .3s; }
-  .dock a svg { width: 22px; height: 22px; }
-  .dock a:hover { color: var(--green); background: rgba(255,255,255,.6); }
-  .dock a.on { color: #fff; background: var(--grad-g); box-shadow: var(--clay-g); transform: scale(1.06); }
-  .dock a span { position: absolute; right: 58px; padding: .3rem .8rem; border-radius: 12px; font-size: .74rem; font-weight: 600; color: var(--green); background: var(--bg); box-shadow: var(--clay-sm); white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: .25s; }
-  .dock a:hover span { opacity: 1; transform: none; }
-
-  /* ---------- hero with fullscreen video ---------- */
-  .hero { position: relative; overflow: hidden; min-height: min(100vh, 820px); display: flex; align-items: center; padding: 7rem 0 3rem;
-    background: linear-gradient(135deg, #e9f0d6, #c3d9a5 50%, #8fb77f); }
-  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: saturate(.92) brightness(1.07); }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 86%, var(--bg) 100%); }
-  .hero-copy { padding: 2.3rem 2.6rem; border-radius: 44px; background: rgba(255,255,255,.6); }
-  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; width: 100%; }
-  h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.06; }
-  h1 span { display: block; }
-  .rotor-line { margin-top: 1.4rem; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500; color: var(--muted); display: flex; gap: .6rem; align-items: center; }
-  .rotor { display: inline-block; height: 1.6em; overflow: hidden; vertical-align: bottom; }
-  .rotor span { display: block; animation: rot 10s infinite; }
-  .rotor b { display: block; height: 1.6em; color: var(--green); font-weight: 700; }
-  @keyframes rot { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-1.6em); } 50%, 70% { transform: translateY(-3.2em); } 75%, 95% { transform: translateY(-4.8em); } 100% { transform: translateY(0); } }
-  .lead { margin-top: .8rem; color: var(--muted); font-size: 1.02rem; max-width: 28rem; font-weight: 500; }
-  .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-  .social { display: flex; gap: .8rem; margin-top: 1.9rem; }
-  .social a { width: 48px; height: 48px; border-radius: 17px; display: grid; place-items: center; background: var(--bg); color: var(--green); box-shadow: var(--clay-sm); transition: .3s; }
-  .social a:hover { transform: translateY(-4px); color: var(--brown); }
-  .social a:active { box-shadow: var(--clay-in); transform: translateY(1px); }
-
-  .hero-art { --o: 225px; position: relative; height: 500px; display: grid; place-items: center; perspective: 1200px; }
-  .orbit { position: absolute; left: 50%; top: 50%; width: calc(var(--o) * 2); height: calc(var(--o) * 2); margin: calc(var(--o) * -1) 0 0 calc(var(--o) * -1); border-radius: 50%; border: 2px dashed rgba(79,138,84,.45); animation: spin 48s linear infinite; }
-  .orbit::after { content: ''; position: absolute; inset: 46px; border-radius: 50%; border: 1px solid rgba(143,106,71,.25); }
-  .orb { position: absolute; left: 50%; top: 50%; margin: -29px 0 0 -29px; transform: rotate(var(--a)) translateX(var(--o)) rotate(calc(var(--a) * -1)); }
-  .orb span { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 20px; background: var(--bg); box-shadow: var(--clay-sm); animation: spinrev 48s linear infinite; }
-  @keyframes spinrev { to { transform: rotate(-360deg); } }
-  .medal-par { position: relative; transform: translateY(var(--py, 0)); }
-  .medal { position: relative; width: 250px; height: 250px; transform-style: preserve-3d; transform: rotateY(var(--ry, -10deg)) rotateX(var(--rx, 6deg)); transition: transform .3s ease-out; }
-  .medal-face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, #ffffff, #e6eede); box-shadow: var(--clay); }
-  .medal-face::before { content: ''; position: absolute; inset: 22px; border-radius: 50%; box-shadow: var(--clay-in); }
-  .medal-face b { position: relative; font-size: 7rem; font-weight: 800; line-height: 1; transform: translateZ(60px); filter: drop-shadow(0 12px 10px rgba(47,93,58,.3)); }
-  .medal::before { content: ''; position: absolute; inset: -22px; border-radius: 50%; border: 2px dashed rgba(143,106,71,.5); transform: translateZ(-40px); animation: spin 30s linear infinite reverse; }
-  .loc-chip { position: absolute; right: 2%; bottom: 14%; display: flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem; border-radius: 20px; font-size: .86rem; font-weight: 600; color: var(--green); animation: floaty 5s ease-in-out infinite alternate; }
-  .loc-chip i { width: 34px; height: 34px; border-radius: 12px; background: var(--grad-g); color: #fff; display: grid; place-items: center; box-shadow: var(--clay-g); }
-  .loc-chip small { display: block; font-size: .7rem; color: var(--muted); font-weight: 500; }
-  @keyframes floaty { from { translate: 0 0; } to { translate: 0 -12px; } }
-
-  /* ---------- marquee of clay cards ---------- */
-  .mq { position: relative; z-index: 2; display: grid; gap: .6rem; padding: 1rem 0 .4rem; overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .mq-row { overflow: hidden; padding: .7rem 0; }
-  .mq-in { display: flex; width: max-content; gap: 1.1rem; animation: marq 40s linear infinite; }
-  .mq-row.rev .mq-in { animation-direction: reverse; animation-duration: 46s; }
-  .mq:hover .mq-in { animation-play-state: paused; }
-  .mq-card { display: flex; align-items: center; gap: .8rem; padding: .7rem 1.4rem .7rem .8rem; border-radius: 22px; background: linear-gradient(160deg, #ffffff, #eaf1e2); box-shadow: var(--clay-sm); white-space: nowrap; transition: transform .3s; }
-  .mq-card:hover { transform: translateY(-5px); }
-  .mq-card svg { width: 38px; height: 38px; flex: none; }
-  .mq-card b { font-size: .95rem; font-weight: 600; color: var(--ink); }
-  @keyframes marq { to { transform: translateX(-50%); } }
-
-  /* ---------- sections ---------- */
-  section.block { position: relative; padding: 3.6rem 0; }
-  .eyebrow { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1.1rem; border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); background: var(--bg); box-shadow: var(--clay-sm); }
-  .eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--grad-g); box-shadow: 0 0 0 4px rgba(127,174,109,.25); }
-  .eyebrow em { font-style: normal; padding: .15rem .55rem; margin-right: .1rem; border-radius: 999px; background: var(--grad-g); color: #fff; font-size: .7rem; letter-spacing: .06em; box-shadow: var(--clay-g); }
-  .eyebrow::before { display: none; }
-  h2.title .gt { position: relative; display: inline-block; }
-  h2.title .gt::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 6px; width: 100%; border-radius: 6px; background: var(--grad-g); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.16,1,.3,1) .35s; }
-  .in h2.title .gt::after, h2.title.in .gt::after, html:not(.js) h2.title .gt::after { transform: scaleX(1); }
-
-  /* soft clay cursor follower (mouse only) */
-  .cursor { position: fixed; z-index: 400; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(79,138,84,.7); background: rgba(168,198,134,.18); box-shadow: 0 6px 16px rgba(47,93,58,.18); transition: width .25s, height .25s, margin .25s, background .25s, opacity .3s; opacity: 0; }
-  .cursor.on { opacity: 1; }
-  .cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(127,174,109,.28); }
-  h2.title { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: .8rem 0 1.8rem; }
-  .title-c { text-align: center; }
-
-  /* skills: 3D drum of clay cards */
-  .drum-scene { position: relative; height: 330px; perspective: 1600px; user-select: none; touch-action: pan-y; cursor: grab; }
-  .drum-scene:active { cursor: grabbing; }
-  .drum { position: absolute; left: 50%; top: 50%; width: 190px; height: 250px; margin: -125px 0 0 -95px; transform-style: preserve-3d; will-change: transform; }
-  .sk { position: absolute; inset: 0; border-radius: 30px; background: linear-gradient(160deg, #ffffff, #eaf1e2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; text-align: center; box-shadow: var(--clay); transition: box-shadow .3s; }
-  .sk.front { box-shadow: 16px 18px 34px rgba(47,93,58,.35), -8px -8px 22px rgba(255,255,255,.95), inset 3px 3px 7px rgba(255,255,255,.95), inset -6px -6px 12px rgba(107,74,47,.08), 0 0 0 3px rgba(127,174,109,.55); }
-  .sk-ic svg { width: 68px; height: 68px; }
-  .sk b { font-size: 1.1rem; font-weight: 700; }
-  .sk small { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--caramel); background: var(--bg); box-shadow: var(--clay-in); padding: .22rem .8rem; border-radius: 999px; }
-  .drum-ctl { display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 1.2rem; }
-  .arrow { width: 54px; height: 54px; border-radius: 50%; background: var(--bg); color: var(--green); display: grid; place-items: center; box-shadow: var(--clay-sm); transition: .25s; }
-  .arrow:hover { transform: scale(1.08); }
-  .arrow:active { box-shadow: var(--clay-in); transform: scale(.96); }
-  .hint { font-size: .82rem; color: var(--muted); font-weight: 500; }
-
-  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
-  .cat { padding: 1.4rem 1.5rem; border-radius: 28px; }
-  .cat h3 { font-size: .95rem; font-weight: 700; margin-bottom: .9rem; display: flex; align-items: center; gap: .6rem; }
-  .cat h3::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--grad-g); box-shadow: 0 0 0 4px rgba(127,174,109,.25); }
-  .cat .chips { margin-top: 0; }
-
-  /* projects: sticky stacking glass deck */
-  .deck { position: relative; padding-bottom: 2rem; }
-  .dk { position: sticky; top: calc(100px + var(--i) * 20px); margin-bottom: 2rem; display: grid; grid-template-columns: .85fr 1.15fr; min-height: 330px; border-radius: 36px; overflow: hidden; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--clay); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); transform-origin: 50% 0; will-change: transform; }
-  .dk-art { position: relative; display: grid; place-items: center; overflow: hidden; margin: 14px; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #eaf3dc, #cfe2b8 60%, #b4d095); box-shadow: var(--clay-in); perspective: 900px; }
-  .dk:nth-child(even) .dk-art { background: radial-gradient(circle at 30% 20%, #f4e9d8, #e3cfae 60%, #d3b98f); }
-  .dk-art::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(47,93,58,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(47,93,58,.1) 1px, transparent 1px); background-size: 34px 34px; }
-  .dk-num { position: absolute; top: 1rem; left: 1.4rem; font-size: 4.2rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(47,93,58,.4); }
-  .iso { margin-top: 36px; transform: translateY(var(--py, 0)); }
-  .iso-stack { position: relative; width: 170px; height: 170px; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-38deg); animation: isoRock 12s ease-in-out infinite alternate; }
-  @keyframes isoRock { from { transform: rotateX(60deg) rotateZ(-38deg); } to { transform: rotateX(56deg) rotateZ(-10deg); } }
-  .iso-stack i { position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(135deg, #ffffff, #e3ecd9); box-shadow: 6px 8px 14px rgba(107,74,47,.3), inset 2px 2px 4px #fff, inset -3px -3px 6px rgba(107,74,47,.1); transform: translateZ(calc(var(--z) * 46px)); display: flex; align-items: flex-end; padding: .6rem .8rem; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--green); }
-  .dk-body { padding: 2rem 2.4rem 2rem 1.6rem; display: flex; flex-direction: column; gap: .8rem; justify-content: center; }
-  .dk-tag { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .9rem; border-radius: 999px; background: var(--bg); color: var(--brown); box-shadow: var(--clay-sm); }
-  .dk-body h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-  .dk-body p { color: var(--muted); max-width: 26rem; font-weight: 500; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-  .chip { font-size: .74rem; font-weight: 600; padding: .32rem .8rem; border-radius: 12px; background: var(--bg); color: var(--green); box-shadow: var(--clay-in); }
-
-  /* client carousel */
-  .cl-wrap { margin-top: 2rem; }
-  .cl-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-  .cl-head h3 { font-size: 1.3rem; font-weight: 700; }
-  .cl-head h3 small { display: block; font-size: .78rem; font-weight: 500; color: var(--muted); }
-  .cl-btns { display: flex; gap: .8rem; }
-  .cl-btns .arrow { width: 46px; height: 46px; }
-  .cl-track { display: flex; gap: 1.3rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 1.2rem .8rem 2.2rem; scrollbar-width: none; }
-  .cl-track::-webkit-scrollbar { display: none; }
-  .cl { position: relative; flex: 0 0 min(270px, 78%); scroll-snap-align: start; padding: 1.6rem; border-radius: 28px; background: linear-gradient(160deg, #ffffff, #eaf1e2); box-shadow: var(--clay); transition: transform .3s; }
-  .cl:hover { transform: translateY(-8px) rotate(-1deg); }
-  .cl-n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; font-size: .78rem; font-weight: 700; color: #fff; background: var(--grad-b); box-shadow: 6px 8px 14px rgba(107,74,47,.35), inset 2px 2px 5px rgba(255,255,255,.4); }
-  .cl b { display: block; font-size: 1.1rem; margin: .9rem 0 .2rem; }
-  .cl small { color: var(--muted); font-size: .84rem; font-weight: 500; }
-
-  /* github */
-  .gh { padding: 1.6rem; border-radius: 40px; }
-  .gh-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-  .gh-id { display: flex; align-items: center; gap: 1rem; }
-  .gh-id i { width: 60px; height: 60px; border-radius: 21px; background: var(--grad-g); color: #fff; display: grid; place-items: center; box-shadow: var(--clay-g); }
-  .gh-id b { display: block; font-size: 1.15rem; }
-  .gh-id small { color: var(--muted); font-weight: 500; font-size: .85rem; }
-  .gh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-  .repo { display: flex; flex-direction: column; gap: .7rem; padding: 1.3rem; border-radius: 26px; background: linear-gradient(160deg, #ffffff, #eaf1e2); box-shadow: var(--clay-sm); transition: transform .3s; }
-  .repo:hover { transform: translateY(-6px); }
-  .repo-ic { width: 46px; height: 46px; border-radius: 16px; background: var(--bg); box-shadow: var(--clay-in); display: grid; place-items: center; color: var(--green); }
-  .repo b { font-size: 1rem; word-break: break-word; }
-  .repo-meta { display: flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; color: var(--muted); }
-  .ldot { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
-  .repo-go { margin-top: auto; font-size: .8rem; font-weight: 700; color: var(--green); }
-
-  /* experience: sticky flip cards + drawing timeline */
-  .xp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.4rem; align-items: start; }
-  .xp-side { position: sticky; top: 110px; display: grid; gap: 1.2rem; perspective: 1400px; }
-  .tl { position: relative; padding: .4rem 0 .4rem 46px; }
-  .tl-line { position: absolute; left: 10px; top: 0; bottom: 0; width: 12px; border-radius: 12px; background: var(--bg); box-shadow: var(--clay-in); }
-  .tl-fill { position: absolute; left: 2px; top: 2px; width: 8px; height: calc(var(--fill, 0%) - 4px); min-height: 0; border-radius: 8px; background: var(--grad-g); box-shadow: 0 0 10px rgba(79,138,84,.6); }
-  .tl-item { position: relative; margin-bottom: 1.4rem; padding: 1.5rem 1.7rem; border-radius: 28px; }
-  .tl-item::after { content: ''; position: absolute; top: 1.8rem; left: -46px; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); box-shadow: var(--clay-sm); border: 6px solid var(--leaf); }
-  .tl-item.in::after { animation: pop .6s cubic-bezier(.34,1.56,.64,1); }
-  @keyframes pop { from { transform: scale(0); } }
-  .tl-date { display: inline-block; font-size: .76rem; font-weight: 700; color: var(--brown); background: var(--bg); box-shadow: var(--clay-in); padding: .25rem .85rem; border-radius: 999px; }
-  .tl-item h3 { font-size: 1.2rem; font-weight: 700; margin: .8rem 0 .1rem; }
-  .tl-co { color: var(--muted); font-size: .9rem; font-weight: 500; margin-bottom: .6rem; }
-  .tl-item li { position: relative; padding-left: 1.2rem; font-size: .92rem; font-weight: 500; margin-top: .35rem; }
-  .tl-item li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad-g); }
-
-  /* glance: clay ring loaders + flip cards */
-  .rings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  .rg { text-align: center; padding: 1.9rem 1rem; border-radius: 34px; background: linear-gradient(160deg, #ffffff, #eaf1e2); box-shadow: var(--clay); }
-  .ring { position: relative; width: 140px; height: 140px; margin: 0 auto 1rem; border-radius: 50%; box-shadow: var(--clay-in); }
-  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .ring .bg { fill: none; stroke: transparent; stroke-width: 8; }
-  .ring .pg { fill: none; stroke: url(#greeng); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 283; transition: stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1); }
-  .rg.in .pg { stroke-dashoffset: 0; }
-  .ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.3rem; font-weight: 800; color: var(--green); }
-  .rg b { font-size: 1rem; font-weight: 700; display: block; }
-  .rg small { color: var(--muted); font-size: .8rem; font-weight: 500; }
-  .flip { height: 150px; text-align: left; width: 100%; }
-  .flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.16,1,.3,1); }
-  .flip:hover .flip-in, .flip:focus-visible .flip-in, .flip.on .flip-in { transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .35rem; padding: 1.2rem 1.5rem; border-radius: 30px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .face.front { background: linear-gradient(160deg, #ffffff, #eaf1e2); box-shadow: var(--clay); display: grid; grid-template-columns: 54px 1fr; column-gap: 1rem; row-gap: 0; align-content: center; align-items: center; }
-  .face.front .fi { grid-row: 1 / 3; }
-  .face.front .fi { width: 54px; height: 54px; border-radius: 18px; background: var(--grad-g); color: #fff; display: grid; place-items: center; box-shadow: var(--clay-g); }
-  .face.front b { font-size: 1.2rem; }
-  .face.front small { color: var(--caramel); font-weight: 600; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
-  .face.back { transform: rotateY(180deg); background: var(--grad-g); color: #fff; box-shadow: var(--clay-g); }
-  .face.back b { font-size: 1.05rem; line-height: 1.3; }
-  .face.back span { font-size: .86rem; font-weight: 500; opacity: .95; }
-
-  /* contact: glass card with rotating border */
-  .contact-card { position: relative; text-align: center; padding: 4.5rem 2rem; border-radius: 42px; border: 3px solid transparent; overflow: hidden;
-    background: linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)) padding-box, conic-gradient(from var(--ang), #86b873, #2f5d3a, #d9c3a5, #6b4a2f, #86b873) border-box;
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); animation: ang 8s linear infinite; box-shadow: 0 50px 90px -40px rgba(47,93,58,.55); }
-  @keyframes ang { to { --ang: 360deg; } }
-  .contact-card::before { content: ''; position: absolute; width: 520px; height: 520px; top: -300px; left: 50%; margin-left: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(168,198,134,.6), transparent 70%); }
-  .contact-card h2 { position: relative; font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin-top: 1rem; }
-  .contact-card p { position: relative; color: var(--muted); margin-top: .8rem; font-weight: 500; }
-  .c-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.2rem; }
-  footer { padding: 2rem 0 3rem; }
-  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; font-size: .84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.6rem; font-weight: 500; }
-  .foot a:hover { color: var(--green); }
-
-  /* reveal animations (replay up and down) */
-  html.js [data-anim] { opacity: 0; transition: opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
-  html.js [data-anim="up"] { transform: translateY(60px); }
-  html.js [data-anim="left"] { transform: translateX(-90px); }
-  html.js [data-anim="right"] { transform: translateX(90px); }
-  html.js [data-anim="zoom"] { transform: scale(.85) rotate(-3deg); }
-  html.js [data-anim="flip"] { transform: perspective(1000px) rotateX(35deg) translateY(50px); transform-origin: 50% 100%; }
-  html.js [data-anim].in { opacity: 1; transform: none; }
-  .tilt { transform-style: preserve-3d; }
-
-  @media (max-width: 960px) {
-    .hero-grid { grid-template-columns: 1fr; } .hero-copy { padding: 1.6rem 1.5rem; border-radius: 32px; }
-    .hero-art { --o: 175px; height: 440px; margin-top: .5rem; } .medal { width: 200px; height: 200px; } .medal-face b { font-size: 5.4rem; }
-    .dk { grid-template-columns: 1fr; } .dk-art { min-height: 230px; } .dk-body { padding: 1rem 1.8rem 2rem; }
-    .rings { grid-template-columns: repeat(2, 1fr); } .gh-grid { grid-template-columns: repeat(2, 1fr); }
-    .cats { grid-template-columns: 1fr; }
-    .xp-grid { grid-template-columns: 1fr; } .xp-side { position: static; grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .links, .nav-cta .btn-clay { display: none; }
-    .dock { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); flex-direction: row; padding: .4rem; gap: .2rem; border-radius: 24px; }
-    .dock a { width: 44px; height: 44px; } .dock a span { display: none; }
-    body { padding-bottom: 84px; }
-  }
-  @media (max-width: 560px) {
-    section.block { padding: 2.8rem 0; } .gh-grid { grid-template-columns: 1fr; } .gh { padding: 1.1rem; } .xp-side { grid-template-columns: 1fr; }
-    .hero { padding-top: 6.5rem; } .hero-art { --o: 138px; height: 380px; } .medal { width: 160px; height: 160px; } .medal-face b { font-size: 4.2rem; }
-    .orb span { width: 44px; height: 44px; border-radius: 15px; } .orb { margin: -22px 0 0 -22px; } .orb svg { width: 24px; height: 24px; }
-    .loc-chip { display: none; }
-    .drum-scene { height: 330px; } .drum { width: 150px; height: 210px; margin: -105px 0 0 -75px; } .sk-ic svg { width: 52px; height: 52px; }
-    .rings { gap: .9rem; } .ring { width: 108px; height: 108px; } .ring strong { font-size: 1.8rem; }
-    .contact-card { padding: 3rem 1.2rem; } .brand span { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-    html.js [data-anim] { opacity: 1; transform: none; }
-  }
-</style>
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<script type="importmap">
+{ "imports": {
+  "react": "./vendor/react.js",
+  "react/jsx-runtime": "./vendor/jsx-runtime.js",
+  "react-dom": "./vendor/react-dom.js",
+  "react-dom/client": "./vendor/react-dom-client.js",
+  "framer-motion": "./vendor/framer-motion.js",
+  "htm": "./vendor/htm.js",
+  "lottie": "./vendor/lottie.js"
+} }
+</script>
+<link rel="modulepreload" href="src/main.js?v=2">
+<script>
+  // The page is complete HTML without scripts. This only guards the splash: if the module app cannot start, the splash must not linger.
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js', 'locked');
+    window.__appReady = function () {
+      if (d.classList.contains('app-ready')) return;
+      d.classList.add('app-ready'); d.classList.remove('locked');
+      var s = document.getElementById('splash-root'); if (s && !s.hasChildNodes()) s.remove();
+      try { window.dispatchEvent(new Event('app:ready')); } catch (e) {}
+    };
+    function bail() { var s = document.getElementById('splash-root'); if (s) s.remove(); if (!window.__appStarted) d.classList.add('no-app'); window.__appReady(); }
+    var modules = window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap');
+    if (!modules) document.addEventListener('DOMContentLoaded', bail);
+    setTimeout(function () { if (!d.classList.contains('app-ready')) bail(); }, 10000);
+  })();
+</script>
 </head>
 <body>
-  <div class="loader" id="loader" role="status" aria-label="Loading"><div class="ld"><b class="gt">S</b></div><div class="ld-bar"><i></i></div></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a class="skip" href="#skills">Skip to content</a>
+  <div class="bg-layers" aria-hidden="true"><i></i><i></i></div>
+
+  <!-- Boot screen: pure CSS, replaced by the React splash as soon as the app starts -->
+  <div id="splash-root" data-react="Splash"><div class="splash" role="status" aria-label="Loading portfolio"><div class="boot-ring"><span>SJ</span></div></div></div>
+  <div id="overlay-root" data-react="Overlays"></div>
 
   <header class="nav glass">
-    <a href="#top" class="brand" aria-label="Shakthivel, home"><i>S</i><span>Shakthivel</span></a>
+    <a href="#top" class="brand" aria-label="Shakthivel, home"><span class="brand-mark">SJ</span><span>Shakthivel</span></a>
     <nav class="links" id="links" aria-label="Main">
       <span class="pill" id="pill"></span>
       <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-clay btn-sm" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a>
-      <a class="btn btn-green btn-sm" href="#contact">Let's talk</a>
+      <span data-react="CvButton" data-props='{"variant":"glass","size":"sm"}'><a class="btn btn-glass btn-sm" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a></span>
+      <a class="btn btn-primary btn-sm" href="#contact">Let's talk</a>
     </div>
   </header>
 
@@ -363,68 +74,74 @@
   </nav>
 
   <main>
-    <section class="hero" id="top" data-sec>
-      <canvas class="hero-video" id="heroCanvas" width="1280" height="720" aria-hidden="true" style="display:none"></canvas>
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="hero.mp4?v=2" type="video/mp4"></video>
+    <section class="hero" id="top" data-sec aria-label="Introduction">
       <div class="wrap hero-grid">
         <div class="hero-copy glass" data-anim="left">
           <h1><span>Full-Stack</span><span class="gt">Software Developer</span></h1>
           <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
           <p class="lead">Laravel, Node.js and React for enterprise and government teams.</p>
           <div class="cta">
-            <a class="btn btn-green mag" href="#projects">View projects
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-clay mag" href="Shakthivel_Resume_ATS_Optimized.pdf" download>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download CV</a>
+            <a class="btn btn-primary" href="#projects">View projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span data-react="CvButton" data-props='{"variant":"glass"}'><a class="btn btn-glass" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a></span>
           </div>
           <div class="social">
-            <a href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-            <a href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+            <a href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
             <a href="mailto:shakthivel801@gmail.com" aria-label="Email">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></a>
           </div>
         </div>
-
-        <div class="hero-art" id="art" data-anim="zoom" aria-hidden="true">
-          <div class="orbit"><div class="orb" style="--a:0deg"><span title="PHP"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">php</text></svg></span></div><div class="orb" style="--a:60deg"><span title="Laravel"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg></span></div><div class="orb" style="--a:120deg"><span title="React.js"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="1.3" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><circle cx="12" cy="12" r="1.7" fill="#2f5d3a" stroke="none"/><ellipse cx="12" cy="12" rx="8" ry="3.3"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(120 12 12)"/></svg></span></div><div class="orb" style="--a:180deg"><span title="Node.js"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg></span></div><div class="orb" style="--a:240deg"><span title="Python"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Py</text></svg></span></div><div class="orb" style="--a:300deg"><span title="MySQL"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">SQL</text></svg></span></div></div>
-          <div class="medal-par" data-speed="-0.05"><div class="medal" id="medal"><div class="medal-face"><b class="gt">S</b></div></div></div>
-          <div class="loc-chip glass"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><span>In22 Labs<small>Chennai, India</small></span></div>
+        <div class="hero-art" id="heroArt" data-anim="zoom" data-react="HeroArt">
+          <div class="code-card glass"><div class="code-meta"><span style="display:flex;align-items:center;gap:.7rem"><span class="sj-mini">SJ</span><span><b>Software Developer</b><br>Laravel &middot; Node.js &middot; React</span></span></div></div>
         </div>
       </div>
     </section>
 
-    <div class="mq" aria-hidden="true"><div class="mq-row"><div class="mq-in"><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg><b>Laravel</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>Node.js</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="1.3" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><circle cx="12" cy="12" r="1.7" fill="#2f5d3a" stroke="none"/><ellipse cx="12" cy="12" rx="8" ry="3.3"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(120 12 12)"/></svg><b>React</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">RN</text></svg><b>React Native</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">php</text></svg><b>PHP</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Py</text></svg><b>Python</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">API</text></svg><b>FastAPI</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">SQL</text></svg><b>MySQL</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg><b>Laravel</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>Node.js</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="1.3" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><circle cx="12" cy="12" r="1.7" fill="#2f5d3a" stroke="none"/><ellipse cx="12" cy="12" rx="8" ry="3.3"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(120 12 12)"/></svg><b>React</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">RN</text></svg><b>React Native</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">php</text></svg><b>PHP</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Py</text></svg><b>Python</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">API</text></svg><b>FastAPI</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">SQL</text></svg><b>MySQL</b></div></div></div><div class="mq-row rev"><div class="mq-in"><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Mo</text></svg><b>MongoDB</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><polyline points="15 16 19 12 15 8"/><polyline points="9 8 5 12 9 16"/></svg><b>REST APIs</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><path d="M12 4.5l1.8 4.9 4.9 1.8-4.9 1.8L12 17.9l-1.8-4.9-4.9-1.8 4.9-1.8z" fill="#5b8c5a"/></svg><b>RAG / LLM</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">Git</text></svg><b>Git</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>JavaScript</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">H5</text></svg><b>HTML</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">CSS</text></svg><b>CSS</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg><b>Laravel</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>Node.js</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Mo</text></svg><b>MongoDB</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><polyline points="15 16 19 12 15 8"/><polyline points="9 8 5 12 9 16"/></svg><b>REST APIs</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><path d="M12 4.5l1.8 4.9 4.9 1.8-4.9 1.8L12 17.9l-1.8-4.9-4.9-1.8 4.9-1.8z" fill="#5b8c5a"/></svg><b>RAG / LLM</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">Git</text></svg><b>Git</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>JavaScript</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">H5</text></svg><b>HTML</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">CSS</text></svg><b>CSS</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg><b>Laravel</b></div><div class="mq-card"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg><b>Node.js</b></div></div></div></div>
+    <div class="mq" aria-hidden="true">
+      <div class="mq-row"><div class="mq-in">
+        <div class="mq-card"><span class="tile">Lv</span><b>Laravel</b></div><div class="mq-card"><span class="tile">JS</span><b>Node.js</b></div><div class="mq-card"><span class="tile">Re</span><b>React</b></div><div class="mq-card"><span class="tile">RN</span><b>React Native</b></div><div class="mq-card"><span class="tile">php</span><b>PHP</b></div><div class="mq-card"><span class="tile">Py</span><b>Python</b></div><div class="mq-card"><span class="tile">API</span><b>FastAPI</b></div><div class="mq-card"><span class="tile">SQL</span><b>MySQL</b></div>
+      </div></div>
+      <div class="mq-row rev"><div class="mq-in">
+        <div class="mq-card"><span class="tile">Mo</span><b>MongoDB</b></div><div class="mq-card"><span class="tile">&lt;/&gt;</span><b>REST APIs</b></div><div class="mq-card"><span class="tile">AI</span><b>RAG / LLM</b></div><div class="mq-card"><span class="tile">Git</span><b>Git</b></div><div class="mq-card"><span class="tile">JS</span><b>JavaScript</b></div><div class="mq-card"><span class="tile">H5</span><b>HTML</b></div><div class="mq-card"><span class="tile">CSS</span><b>CSS</b></div><div class="mq-card"><span class="tile">Lv</span><b>Laravel</b></div>
+      </div></div>
+    </div>
 
     <section class="block" id="skills" data-sec>
       <div class="wrap">
         <div class="title-c" data-anim="up"><span class="eyebrow"><em>01</em>Skills</span><h2 class="title">Tools I <span class="gt">build with</span></h2></div>
         <div class="drum-scene" id="scene">
           <div class="drum" id="drum" role="list" aria-label="Skills">
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">php</text></svg></div><b>PHP</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Lv</text></svg></div><b>Laravel</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg></div><b>Node.js</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Py</text></svg></div><b>Python</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">API</text></svg></div><b>FastAPI</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><polyline points="15 16 19 12 15 8"/><polyline points="9 8 5 12 9 16"/></svg></div><b>REST APIs</b><small>Backend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">JS</text></svg></div><b>JavaScript</b><small>Frontend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f5d3a" stroke-width="1.3" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><circle cx="12" cy="12" r="1.7" fill="#2f5d3a" stroke="none"/><ellipse cx="12" cy="12" rx="8" ry="3.3"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.3" transform="rotate(120 12 12)"/></svg></div><b>React.js</b><small>Frontend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">RN</text></svg></div><b>React Native</b><small>Mobile</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">H5</text></svg></div><b>HTML</b><small>Frontend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8" fill="#2f5d3a">CSS</text></svg></div><b>CSS</b><small>Frontend</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">SQL</text></svg></div><b>MySQL</b><small>Database</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" fill="#2f5d3a">Mo</text></svg></div><b>MongoDB</b><small>Database</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><path d="M12 4.5l1.8 4.9 4.9 1.8-4.9 1.8L12 17.9l-1.8-4.9-4.9-1.8 4.9-1.8z" fill="#5b8c5a"/></svg></div><b>RAG / LLM</b><small>AI</small></div>
-      <div class="sk" role="listitem"><div class="sk-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="7" fill="#eef5e2" stroke="#9cc08a"/><text x="12" y="12.3" text-anchor="middle" dominant-baseline="central" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5" fill="#2f5d3a">Git</text></svg></div><b>Git</b><small>Tools</small></div>
+            <div class="sk" role="listitem"><span class="tile">php</span><b>PHP</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">Lv</span><b>Laravel</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">JS</span><b>Node.js</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">Py</span><b>Python</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">API</span><b>FastAPI</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">&lt;/&gt;</span><b>REST APIs</b><small>Backend</small></div>
+            <div class="sk" role="listitem"><span class="tile">JS</span><b>JavaScript</b><small>Frontend</small></div>
+            <div class="sk" role="listitem"><span class="tile">Re</span><b>React.js</b><small>Frontend</small></div>
+            <div class="sk" role="listitem"><span class="tile">RN</span><b>React Native</b><small>Mobile</small></div>
+            <div class="sk" role="listitem"><span class="tile">H5</span><b>HTML</b><small>Frontend</small></div>
+            <div class="sk" role="listitem"><span class="tile">CSS</span><b>CSS</b><small>Frontend</small></div>
+            <div class="sk" role="listitem"><span class="tile">SQL</span><b>MySQL</b><small>Database</small></div>
+            <div class="sk" role="listitem"><span class="tile">Mo</span><b>MongoDB</b><small>Database</small></div>
+            <div class="sk" role="listitem"><span class="tile">AI</span><b>RAG / LLM</b><small>AI</small></div>
+            <div class="sk" role="listitem"><span class="tile">Git</span><b>Git</b><small>Tools</small></div>
           </div>
         </div>
         <div class="drum-ctl" data-anim="up">
-          <button class="arrow" id="prev" aria-label="Previous skill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <span class="hint">Drag or use arrows</span>
-          <button class="arrow" id="next" aria-label="Next skill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="arrow" id="prev" aria-label="Previous skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="arrow" id="drumToggle" aria-pressed="false" aria-label="Pause auto-rotation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          <button class="arrow" id="next" aria-label="Next skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
-        <div class="cats"><div class="cat glass" data-anim="up" style="--d:0ms"><h3>Backend &amp; APIs</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span></div></div><div class="cat glass" data-anim="up" style="--d:100ms"><h3>Frontend &amp; Mobile</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div><div class="cat glass" data-anim="up" style="--d:200ms"><h3>Data, AI &amp; Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">RAG / LLM</span><span class="chip">Git</span></div></div></div>
+        <p class="hint" style="text-align:center;margin-top:.6rem">Drag the drum or use the arrows</p>
+        <div class="cats">
+          <div class="cat glass" data-anim="up" style="--d:0ms"><h3>Backend &amp; APIs</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span></div></div>
+          <div class="cat glass" data-anim="up" style="--d:100ms"><h3>Frontend &amp; Mobile</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+          <div class="cat glass" data-anim="up" style="--d:200ms"><h3>Data, AI &amp; Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">RAG / LLM</span><span class="chip">Git</span></div></div>
+        </div>
       </div>
     </section>
 
@@ -432,108 +149,66 @@
       <div class="wrap">
         <div data-anim="up"><span class="eyebrow"><em>02</em>Projects</span><h2 class="title">Selected work at <span class="gt">In22 Labs</span></h2></div>
         <div class="deck" id="deck">
-      <article class="dk" style="--i:0">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">01</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:3">Node.js</i><i style="--z:2">React.js</i><i style="--z:1">React Native</i><i style="--z:0">REST APIs</i></div></div>
+          <article class="dk" style="--i:0">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">01</span><div class="iso-stack"><i style="--z:3">Node.js</i><i style="--z:2">React.js</i><i style="--z:1">React Native</i><i style="--z:0">REST APIs</i></div></div>
+            <div class="dk-body"><span class="dk-tag">Web + Android</span><h3>Team22 HRMS</h3><p>HR platform with a React web app and a React Native Android app.</p>
+              <div class="chips"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">REST APIs</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"hrms","name":"Team22 HRMS"}'></span></div>
+          </article>
+          <article class="dk" style="--i:1">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">02</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">MySQL</i><i style="--z:1">Queues</i><i style="--z:0">Supervisor</i></div></div>
+            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM Finance</h3><p>Fund-flow system with multi-stage approvals and Tally integration.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Queues</span><span class="chip">Supervisor</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nhm-finance","name":"NHM Finance"}'></span></div>
+          </article>
+          <article class="dk" style="--i:2">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">03</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">Sanctum</i><i style="--z:1">FCM</i><i style="--z:0">PHPUnit</i></div></div>
+            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM-HMIS</h3><p>Inspection workflows, mobile APIs and push notifications.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">Sanctum</span><span class="chip">FCM</span><span class="chip">PHPUnit</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nhm-hmis","name":"NHM-HMIS"}'></span></div>
+          </article>
+          <article class="dk" style="--i:3">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">04</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">FastAPI</i><i style="--z:1">Qdrant</i><i style="--z:0">Docker</i></div></div>
+            <div class="dk-body"><span class="dk-tag">AI</span><h3>TN-FD Knowledge Intelligence</h3><p>RAG chat and natural-language-to-SQL over structured data.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">Docker</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"tn-fd","name":"TN-FD Knowledge Intelligence"}'></span></div>
+          </article>
+          <article class="dk" style="--i:4">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">05</span><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">FastAPI</i><i style="--z:0">Claude API</i></div></div>
+            <div class="dk-body"><span class="dk-tag">AI</span><h3>Tender Intelligence</h3><p>AI analysis and search over scraped tenders.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Claude API</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"tender","name":"Tender Intelligence"}'></span></div>
+          </article>
+          <article class="dk" style="--i:5">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">06</span><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
+            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM-TN PMIS</h3><p>Program management workflows, reports and dashboards.</p>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"pmis","name":"NHM-TN PMIS"}'></span></div>
+          </article>
+          <article class="dk" style="--i:6">
+            <div class="dk-art" aria-hidden="true"><span class="dk-num">07</span><div class="iso-stack"><i style="--z:2">CodeIgniter 4</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
+            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM Nippon</h3><p>Admin modules and mobile API changes from a security audit.</p>
+              <div class="chips"><span class="chip">CodeIgniter 4</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nippon","name":"NHM Nippon"}'></span></div>
+          </article>
         </div>
-        <div class="dk-body">
-          <span class="dk-tag">Web + Android</span>
-          <h3>Team22 HRMS</h3>
-          <p>HR platform with a React web app and a React Native Android app.</p>
-          <div class="chips"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">REST APIs</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:1">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">02</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">MySQL</i><i style="--z:1">Queues</i><i style="--z:0">Supervisor</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">E-governance</span>
-          <h3>NHM Finance</h3>
-          <p>Fund-flow system with multi-stage approvals and Tally integration.</p>
-          <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Queues</span><span class="chip">Supervisor</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:2">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">03</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">Sanctum</i><i style="--z:1">FCM</i><i style="--z:0">PHPUnit</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">E-governance</span>
-          <h3>NHM-HMIS</h3>
-          <p>Inspection workflows, mobile APIs and push notifications.</p>
-          <div class="chips"><span class="chip">Laravel</span><span class="chip">Sanctum</span><span class="chip">FCM</span><span class="chip">PHPUnit</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:3">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">04</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">FastAPI</i><i style="--z:1">Qdrant</i><i style="--z:0">Docker</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">AI</span>
-          <h3>TN-FD Knowledge Intelligence</h3>
-          <p>RAG chat and natural-language-to-SQL over structured data.</p>
-          <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">Docker</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:4">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">05</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">FastAPI</i><i style="--z:0">Claude API</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">AI</span>
-          <h3>Tender Intelligence</h3>
-          <p>AI analysis and search over scraped tenders.</p>
-          <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Claude API</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:5">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">06</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">E-governance</span>
-          <h3>NHM-TN PMIS</h3>
-          <p>Program management workflows, reports and dashboards.</p>
-          <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
-        </div>
-      </article>
-      <article class="dk" style="--i:6">
-        <div class="dk-art" aria-hidden="true">
-          <span class="dk-num">07</span>
-          <div class="iso"><div class="iso-stack"><i style="--z:2">CodeIgniter 4</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
-        </div>
-        <div class="dk-body">
-          <span class="dk-tag">E-governance</span>
-          <h3>NHM Nippon</h3>
-          <p>Admin modules and mobile API changes from a security audit.</p>
-          <div class="chips"><span class="chip">CodeIgniter 4</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
-        </div>
-      </article>
-        </div>
-        <div class="cl-wrap" data-anim="flip">
+        <div class="cl-wrap" data-anim="up">
           <div class="cl-head">
             <h3>Client work<small>Divinfosys, Aug 2021 &ndash; Nov 2025</small></h3>
             <div class="cl-btns">
-              <button class="arrow" id="clPrev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-              <button class="arrow" id="clNext" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button class="arrow" id="clPrev" aria-label="Previous client project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="arrow" id="clNext" aria-label="Next client project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             </div>
           </div>
           <ul class="cl-track" id="clTrack">
-        <li class="cl"><span class="cl-n">01</span><b>Shopyfest</b><small>E-commerce backend and payments.</small></li>
-        <li class="cl"><span class="cl-n">02</span><b>Bea Site</b><small>Bharath Electronics e-commerce.</small></li>
-        <li class="cl"><span class="cl-n">03</span><b>Amazon Seller Center</b><small>Listing and inventory automation.</small></li>
-        <li class="cl"><span class="cl-n">04</span><b>Navilu LMS</b><small>Zoho Bigin lead management.</small></li>
-        <li class="cl"><span class="cl-n">05</span><b>Project Blue</b><small>Google Campaign API lead uploads.</small></li>
-        <li class="cl"><span class="cl-n">06</span><b>Eprice Track</b><small>Competitor price tracking.</small></li>
-        <li class="cl"><span class="cl-n">07</span><b>AWS Scraper Tool</b><small>Selenium and MongoDB scraper.</small></li>
-        <li class="cl"><span class="cl-n">08</span><b>Protocol Hero</b><small>Task and protocol management.</small></li>
+            <li class="cl glass"><span class="cl-n">01</span><b>Shopyfest</b><small>E-commerce backend and payments.</small></li>
+            <li class="cl glass"><span class="cl-n">02</span><b>Bea Site</b><small>Bharath Electronics e-commerce.</small></li>
+            <li class="cl glass"><span class="cl-n">03</span><b>Amazon Seller Center</b><small>Listing and inventory automation.</small></li>
+            <li class="cl glass"><span class="cl-n">04</span><b>Navilu LMS</b><small>Zoho Bigin lead management.</small></li>
+            <li class="cl glass"><span class="cl-n">05</span><b>Project Blue</b><small>Google Campaign API lead uploads.</small></li>
+            <li class="cl glass"><span class="cl-n">06</span><b>Eprice Track</b><small>Competitor price tracking.</small></li>
+            <li class="cl glass"><span class="cl-n">07</span><b>AWS Scraper Tool</b><small>Selenium and MongoDB scraper.</small></li>
+            <li class="cl glass"><span class="cl-n">08</span><b>Protocol Hero</b><small>Task and protocol management.</small></li>
           </ul>
         </div>
       </div>
@@ -542,12 +217,17 @@
     <section class="block" id="github" data-sec>
       <div class="wrap">
         <div data-anim="up"><span class="eyebrow"><em>03</em>GitHub</span><h2 class="title">Code on <span class="gt">GitHub</span></h2></div>
-        <div class="gh glass" data-anim="flip">
-          <div class="gh-head">
-            <div class="gh-id"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></i><div><b>@Shakthivel-spec</b><small id="ghMeta">Public repositories</small></div></div>
-            <a class="btn btn-green mag" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+        <div data-anim="up" id="githubRoot" data-react="GithubPanel">
+          <div class="gh glass">
+            <div class="gh-head"><div class="gh-id"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></i><div><b>@Shakthivel-spec</b><small>Public repositories</small></div></div>
+              <a class="btn btn-primary" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer">View GitHub profile</a></div>
+            <div class="gh-grid">
+              <a class="repo" href="https://github.com/Shakthivel-spec/my-profile" target="_blank" rel="noopener noreferrer"><b>my-profile</b><span class="repo-meta"><i class="ldot"></i>HTML</span></a>
+              <a class="repo" href="https://github.com/Shakthivel-spec/simple-ecommerce" target="_blank" rel="noopener noreferrer"><b>simple-ecommerce</b><span class="repo-meta"><i class="ldot"></i>CSS</span></a>
+              <a class="repo" href="https://github.com/Shakthivel-spec/store-order-inventory" target="_blank" rel="noopener noreferrer"><b>store-order-inventory</b><span class="repo-meta"><i class="ldot"></i>PHP</span></a>
+              <a class="repo" href="https://github.com/Shakthivel-spec/ticketing-system-api" target="_blank" rel="noopener noreferrer"><b>ticketing-system-api</b><span class="repo-meta"><i class="ldot"></i>Blade</span></a>
+            </div>
           </div>
-          <div class="gh-grid" id="ghGrid"><a class="repo" href="https://github.com/Shakthivel-spec/my-profile" target="_blank" rel="noopener noreferrer"><span class="repo-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>my-profile</b><span class="repo-meta"><i class="ldot"></i>HTML</span><span class="repo-go">View repo &rarr;</span></a><a class="repo" href="https://github.com/Shakthivel-spec/simple-ecommerce" target="_blank" rel="noopener noreferrer"><span class="repo-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>simple-ecommerce</b><span class="repo-meta"><i class="ldot"></i>CSS</span><span class="repo-go">View repo &rarr;</span></a><a class="repo" href="https://github.com/Shakthivel-spec/store-order-inventory" target="_blank" rel="noopener noreferrer"><span class="repo-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>store-order-inventory</b><span class="repo-meta"><i class="ldot"></i>PHP</span><span class="repo-go">View repo &rarr;</span></a><a class="repo" href="https://github.com/Shakthivel-spec/ticketing-system-api" target="_blank" rel="noopener noreferrer"><span class="repo-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>ticketing-system-api</b><span class="repo-meta"><i class="ldot"></i>Blade</span><span class="repo-go">View repo &rarr;</span></a></div>
         </div>
       </div>
     </section>
@@ -557,30 +237,30 @@
         <div data-anim="up"><span class="eyebrow"><em>04</em>Experience</span><h2 class="title">Where I've <span class="gt">worked</span></h2></div>
         <div class="xp-grid">
           <div class="xp-side">
-          <button class="flip" data-anim="left" aria-label="Education details"><span class="flip-in">
-            <span class="face front"><span class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><b>Education</b><small>Tap to flip</small></span>
-            <span class="face back"><b>B.Tech, Information Technology</b><span>SCSVMV University, Kanchipuram<br>2013 &ndash; 2017 &middot; GPA 7.4</span></span></span></button>
-          <button class="flip" data-anim="left" style="--d:120ms" aria-label="Certification details"><span class="flip-in">
-            <span class="face front"><span class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><b>Certifications</b><small>Tap to flip</small></span>
-            <span class="face back"><b>AI Foundations &middot; Claude 101</b><span>OpenAI Academy<br>Anthropic &middot; Aug 2026</span></span></span></button>
-          <button class="flip" data-anim="left" style="--d:240ms" aria-label="Award details"><span class="flip-in">
-            <span class="face front"><span class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>Awards</b><small>Tap to flip</small></span>
-            <span class="face back"><b>Good Job Award &middot; Good Developer</b><span>Amazon Seller Account Handling, May 2023<br>Technical Integration Support, May 2024</span></span></span></button>
+            <button class="flip" data-anim="left" aria-label="Education details"><span class="flip-in">
+              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><b>Education</b><small>Tap to flip</small></span>
+              <span class="face back"><b>B.Tech, Information Technology</b><span>SCSVMV University, Kanchipuram<br>2013 &ndash; 2017 &middot; GPA 7.4</span></span></span></button>
+            <button class="flip" data-anim="left" style="--d:120ms" aria-label="Certification details"><span class="flip-in">
+              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><b>Certifications</b><small>Tap to flip</small></span>
+              <span class="face back"><b>AI Foundations &middot; Claude 101</b><span>OpenAI Academy<br>Anthropic &middot; Aug 2026</span></span></span></button>
+            <button class="flip" data-anim="left" style="--d:240ms" aria-label="Award details"><span class="flip-in">
+              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>Awards</b><small>Tap to flip</small></span>
+              <span class="face back"><b>Good Job Award &middot; Good Developer</b><span>Amazon Seller Account Handling, May 2023<br>Technical Integration Support, May 2024</span></span></span></button>
           </div>
           <div class="tl" id="tl">
-          <div class="tl-line"><div class="tl-fill"></div></div>
-          <div class="tl-item glass" data-anim="up">
-            <span class="tl-date">Jan 2026 &ndash; Present</span><h3>Software Developer</h3><div class="tl-co">In22 Labs, Chennai</div>
-            <ul><li>Delivering 7 e-governance, enterprise and AI systems.</li><li>Owning features from database to UI to deployment.</li></ul>
-          </div>
-          <div class="tl-item glass" data-anim="up">
-            <span class="tl-date">Aug 2021 &ndash; Nov 2025</span><h3>Web Developer</h3><div class="tl-co">Divinfosys, Madurai</div>
-            <ul><li>Built Laravel and React apps for multiple clients; led a development team.</li><li>Payments, Amazon SP API and Zoho Bigin integrations.</li></ul>
-          </div>
-          <div class="tl-item glass" data-anim="up">
-            <span class="tl-date">May 2017 &ndash; Aug 2021</span><h3>Retail Snacks Distribution Partner</h3><div class="tl-co">Self-employed &middot; Non-software</div>
-            <ul><li>Ran a distribution business across 4 districts before moving into web development.</li></ul>
-          </div>
+            <div class="tl-line"><div class="tl-fill"></div></div>
+            <div class="tl-item glass" data-anim="up">
+              <span class="tl-date">Jan 2026 &ndash; Present</span><h3>Software Developer</h3><div class="tl-co">In22 Labs, Chennai</div>
+              <ul><li>Delivering 7 e-governance, enterprise and AI systems.</li><li>Owning features from database to UI to deployment.</li></ul>
+            </div>
+            <div class="tl-item glass" data-anim="up">
+              <span class="tl-date">Aug 2021 &ndash; Nov 2025</span><h3>Web Developer</h3><div class="tl-co">Divinfosys, Madurai</div>
+              <ul><li>Built Laravel and React apps for multiple clients; led a development team.</li><li>Payments, Amazon SP API and Zoho Bigin integrations.</li></ul>
+            </div>
+            <div class="tl-item glass" data-anim="up">
+              <span class="tl-date">May 2017 &ndash; Aug 2021</span><h3>Retail Snacks Distribution Partner</h3><div class="tl-co">Self-employed &middot; Non-software</div>
+              <ul><li>Ran a distribution business across 4 districts before moving into web development.</li></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -589,27 +269,31 @@
     <section class="block" id="glance" data-sec>
       <div class="wrap">
         <div class="title-c" data-anim="up"><span class="eyebrow"><em>05</em>At a glance</span><h2 class="title">Experience in <span class="gt">numbers</span></h2></div>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="greeng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccb88"/><stop offset=".55" stop-color="#4f8a54"/><stop offset="1" stop-color="#2f5d3a"/></linearGradient></defs></svg>
-        <div class="rings">
-          <div class="rg tilt" data-anim="flip"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="pg" cx="50" cy="50" r="45"/></svg><strong data-count="5" data-suffix="+">5+</strong></div><b>Years</b><small>Since Aug 2021</small></div>
-          <div class="rg tilt" data-anim="flip" style="--d:100ms"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="pg" cx="50" cy="50" r="45"/></svg><strong data-count="7" data-suffix="">7</strong></div><b>Systems</b><small>At In22 Labs</small></div>
-          <div class="rg tilt" data-anim="flip" style="--d:200ms"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="pg" cx="50" cy="50" r="45"/></svg><strong data-count="8" data-suffix="">8</strong></div><b>Client projects</b><small>At Divinfosys</small></div>
-          <div class="rg tilt" data-anim="flip" style="--d:300ms"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="pg" cx="50" cy="50" r="45"/></svg><strong data-count="4" data-suffix="">4</strong></div><b>Org levels</b><small>NHM Finance reports</small></div>
+        <div class="rings" data-react="Stats">
+          <div class="rg glass"><div class="cp"><span class="cp-val">5+</span></div><b>Years</b><small>Since Aug 2021</small></div>
+          <div class="rg glass"><div class="cp"><span class="cp-val">7</span></div><b>Systems</b><small>At In22 Labs</small></div>
+          <div class="rg glass"><div class="cp"><span class="cp-val">8</span></div><b>Client projects</b><small>At Divinfosys</small></div>
+          <div class="rg glass"><div class="cp"><span class="cp-val">4</span></div><b>Org levels</b><small>NHM Finance reports</small></div>
         </div>
       </div>
     </section>
 
     <section class="block" id="contact" data-sec>
       <div class="wrap">
-        <div class="contact-card" data-anim="zoom">
-          <span class="eyebrow"><em>06</em>Contact</span>
-          <h2>Let's build something <span class="gt">together</span></h2>
-          <p>Open to full-stack developer roles and projects.</p>
-          <div class="c-actions">
-            <a class="btn btn-green mag" href="mailto:shakthivel801@gmail.com">shakthivel801@gmail.com</a>
-            <a class="btn btn-clay mag" href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-clay mag" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-clay mag" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a>
+        <div class="contact-card glass" data-anim="up">
+          <div class="contact-copy">
+            <span class="eyebrow"><em>06</em>Contact</span>
+            <h2>Let's build something <span class="gt">together</span></h2>
+            <p>Open to full-stack developer roles and projects. Send a message and it lands straight in my inbox.</p>
+            <div class="c-links">
+              <div class="c-link"><a class="c-main" href="mailto:shakthivel801@gmail.com"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></span><span>shakthivel801@gmail.com</span></a><span data-react="CopyButton" data-props='{"text":"shakthivel801@gmail.com"}'></span></div>
+              <div class="c-link"><a class="c-main" href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><span>LinkedIn</span></a></div>
+              <div class="c-link"><a class="c-main" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span><span>GitHub</span></a></div>
+              <div class="c-link"><a class="c-main" href="Shakthivel_Resume_ATS_Optimized.pdf" download><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span>Resume (PDF)</span></a></div>
+            </div>
+          </div>
+          <div id="contactForm" data-react="ContactForm">
+            <div class="form-card"><p>Prefer email? <a class="gt" href="mailto:shakthivel801@gmail.com">shakthivel801@gmail.com</a></p></div>
           </div>
         </div>
       </div>
@@ -617,276 +301,9 @@
   </main>
 
   <footer><div class="wrap foot"><span>&copy; 2026 Shakthivel &middot; Chennai, India</span><a href="#top">Back to top &uarr;</a></div></footer>
+  <span data-react="ScrollTop"></span>
 
-  <script>
-  (function () {
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-    var $ = function (s, r) { return (r || document).querySelector(s); };
-    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-    // loader
-    var loader = $('#loader'), t0 = performance.now(), hidden = false;
-    function hideLoader() { if (hidden) return; hidden = true; loader.classList.add('done'); setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 800); }
-    window.addEventListener('load', function () { setTimeout(hideLoader, Math.max(0, 1300 - (performance.now() - t0))); });
-    setTimeout(hideLoader, 3200);
-
-    // hero video: respect reduced motion, pause when off-screen
-    var video = $('#heroVideo');
-    if (video) {
-      if (calm) { video.removeAttribute('autoplay'); video.pause(); }
-      else {
-        var p = video.play(); if (p && p.catch) p.catch(function () {});
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-          if (es[0].isIntersecting) { var q = video.play(); if (q && q.catch) q.catch(function () {}); } else video.pause();
-        }, { threshold: 0.05 }).observe(video);
-      }
-    }
-
-
-    function makeScene(ctx, W, H) {
-  var TAU = Math.PI * 2;
-  function rng(s) { var a = s; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var R = rng(11);
-  var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
-  var GREEN = [111, 159, 92], LEAF = [140, 186, 112], DEEP = [47, 93, 58], SAGE = [168, 198, 134], BROWN = [143, 106, 71], WALNUT = [107, 74, 47], SAND = [226, 205, 172];
-  var blobs = [
-    { x: .14, y: .86, r: .50, c: DEEP, a: .60, kx: 1, ky: 2, ph: 0 }, { x: .50, y: .26, r: .50, c: LEAF, a: .70, kx: 2, ky: 1, ph: .3 },
-    { x: .86, y: .76, r: .46, c: BROWN, a: .50, kx: 1, ky: 1, ph: .6 }, { x: .28, y: .12, r: .38, c: SAND, a: .85, kx: 1, ky: 2, ph: .2 },
-    { x: .96, y: .10, r: .36, c: WALNUT, a: .32, kx: 2, ky: 1, ph: .8 }, { x: .62, y: .62, r: .30, c: SAGE, a: .55, kx: 1, ky: 2, ph: .5 }];
-  var spheres = [
-    { x: .07, y: .30, r: 64, c: GREEN, k: 1, ph: 0 }, { x: .21, y: .76, r: 86, c: WALNUT, k: 2, ph: .25 }, { x: .35, y: .17, r: 44, c: SAND, k: 1, ph: .5 },
-    { x: .47, y: .58, r: 60, c: SAGE, k: 2, ph: .75 }, { x: .61, y: .24, r: 98, c: GREEN, k: 1, ph: .1 }, { x: .75, y: .70, r: 112, c: DEEP, k: 1, ph: .4 },
-    { x: .89, y: .34, r: 72, c: BROWN, k: 2, ph: .6 }, { x: .95, y: .82, r: 46, c: SAGE, k: 1, ph: .85 }, { x: .53, y: .90, r: 40, c: BROWN, k: 2, ph: .3 },
-    { x: .28, y: .46, r: 30, c: SAND, k: 1, ph: .7 }];
-  var dust = []; for (var i = 0; i < 60; i++) dust.push({ x: R(), y: R(), s: 1 + R() * 2.8, k: 1 + Math.floor(R() * 2), a: .3 + R() * .5 });
-  function sprite(c, r) {
-    var s = Math.ceil(r * 2.6), k = document.createElement('canvas'); k.width = k.height = s; var g = k.getContext('2d'), m = s / 2;
-    var sg = g.createRadialGradient(m + r * .12, m + r * 1.1, 0, m + r * .12, m + r * 1.1, r * .95); sg.addColorStop(0, rgba(WALNUT, .9)); sg.addColorStop(1, rgba(WALNUT, 0));
-    g.globalAlpha = .55; g.fillStyle = sg; g.save(); g.translate(m + r * .12, m + r * 1.1); g.scale(1, .22); g.translate(-(m + r * .12), -(m + r * 1.1)); g.fillRect(0, 0, s, s * 2); g.restore(); g.globalAlpha = 1;
-    var gr = g.createRadialGradient(m - r * .38, m - r * .42, r * .05, m, m, r); gr.addColorStop(0, 'rgba(255,255,255,.95)');
-    gr.addColorStop(.18, rgba([Math.min(255, c[0] + 60), Math.min(255, c[1] + 60), Math.min(255, c[2] + 60)], 1)); gr.addColorStop(.6, rgba(c, 1)); gr.addColorStop(1, rgba([c[0] * .62 | 0, c[1] * .62 | 0, c[2] * .62 | 0], 1));
-    g.fillStyle = gr; g.beginPath(); g.arc(m, m, r, 0, TAU); g.fill(); return k;
-  }
-  spheres.forEach(function (s) { s.sp = sprite(s.c, s.r); });
-  var bgc = document.createElement('canvas'); bgc.width = 480; bgc.height = 270; var bg = bgc.getContext('2d');
-  var waves = [[.70, 36, [63, 116, 71], .55, 1], [.79, 30, [143, 106, 71], .50, 2], [.88, 24, [47, 93, 58], .62, 1]];
-  return function frame(t) {
-    var bw = 480, bh = 270, g = bg.createLinearGradient(0, 0, bw, bh);
-    g.addColorStop(0, '#e9f0d6'); g.addColorStop(.45, '#c3d9a5'); g.addColorStop(1, '#8fb77f'); bg.fillStyle = g; bg.fillRect(0, 0, bw, bh);
-    blobs.forEach(function (b) {
-      var x = b.x * bw + Math.sin(TAU * (b.kx * t + b.ph)) * 34, y = b.y * bh + Math.cos(TAU * (b.ky * t + b.ph)) * 22, r = b.r * bw;
-      var gr = bg.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(b.c, b.a)); gr.addColorStop(1, rgba(b.c, 0)); bg.fillStyle = gr; bg.fillRect(0, 0, bw, bh);
-    });
-    bg.save(); bg.translate(bw * .5, -30); bg.rotate(.5);
-    for (var i = 0; i < 4; i++) { var off = ((i / 4 + t) % 1) * 440 - 140, lg = bg.createLinearGradient(off, 0, off + 60, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(255,255,255,.28)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); bg.fillStyle = lg; bg.fillRect(off - 170, 0, 230, 460); }
-    bg.restore();
-    ctx.globalAlpha = 1; ctx.drawImage(bgc, 0, 0, W, H);
-    waves.forEach(function (w, i) {
-      ctx.beginPath(); ctx.moveTo(0, H);
-      for (var x = 0; x <= W; x += 16) ctx.lineTo(x, H * w[0] + w[1] * Math.sin(x / 190 + TAU * (w[4] * t) + i * 1.7) + w[1] * .5 * Math.sin(x / 90 - TAU * t * (w[4] + 1) + i));
-      ctx.lineTo(W, H); ctx.closePath(); ctx.fillStyle = rgba(w[2], w[3]); ctx.fill();
-    });
-    spheres.forEach(function (s) { var y = s.y * H + Math.sin(TAU * (s.k * t + s.ph)) * 18, x = s.x * W + Math.cos(TAU * (t + s.ph)) * 10, z = s.sp.width; ctx.drawImage(s.sp, x - z / 2, y - z / 2); });
-    dust.forEach(function (d) { var y = ((d.y - d.k * t) % 1 + 1) % 1 * H; ctx.globalAlpha = d.a * (.5 + .5 * Math.sin(TAU * (2 * t + d.x))); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(d.x * W, y, d.s, 0, TAU); ctx.fill(); });
-    ctx.globalAlpha = 1;
-  };
-}
-
-    // hero background: video first; if it cannot play, draw the same animation live on a canvas
-    (function heroFallback() {
-      var v = $('#heroVideo'), cv = $('#heroCanvas');
-      if (!v || !cv || calm) return;
-      var started = false;
-      function startCanvas() {
-        if (started) return; started = true;
-        v.style.display = 'none'; cv.style.display = 'block';
-        var frame = makeScene(cv.getContext('2d'), 1280, 720), LOOP = 10000, run = true;
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { run = es[0].isIntersecting; }).observe($('#top'));
-        (function loop(now) { if (run) frame((now % LOOP) / LOOP); requestAnimationFrame(loop); })(0);
-      }
-      v.addEventListener('error', startCanvas);
-      v.addEventListener('playing', function () { started = true; });
-      setTimeout(function () { if (!started && (v.paused || v.readyState < 3 || v.currentTime === 0)) startCanvas(); }, 3000);
-    })();
-
-    // reveal on scroll (replays when scrolling back up)
-    if (!calm && 'IntersectionObserver' in window) {
-      document.documentElement.classList.add('js');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      $$('[data-anim]').forEach(function (el) { io.observe(el); });
-    }
-
-    // nav pill + dock + progress + parallax + deck + timeline
-    var links = $$('#links a'), pill = $('#pill'), dockLinks = $$('#dock a'), sections = $$('[data-sec]');
-    var bar = $('#progress'), deck = $$('.dk'), tl = $('#tl'), ticking = false, activeId = '';
-    function movePill(a) {
-      if (!a) { pill.style.width = '0'; return; }
-      pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
-    }
-    function update() {
-      ticking = false;
-      var h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (h > 0 ? clamp(scrollY / h, 0, 1) : 0) + ')';
-      var cur = 'top';
-      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s.id; });
-      if (cur !== activeId) {
-        activeId = cur;
-        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
-        dockLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
-        movePill(links.filter(function (a) { return a.classList.contains('on'); })[0]);
-      }
-      if (!calm) {
-        $$('[data-speed]').forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect(), c = r.top + r.height / 2 - innerHeight / 2;
-          el.style.setProperty('--py', (c * parseFloat(el.getAttribute('data-speed'))).toFixed(1) + 'px');
-        });
-        $$('.iso').forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect();
-          el.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -0.04).toFixed(1) + 'px');
-        });
-        deck.forEach(function (card, i) {
-          var next = deck[i + 1]; if (!next) return;
-          var stuck = parseFloat(getComputedStyle(next).top) || 0;
-          var p = clamp(1 - (next.getBoundingClientRect().top - stuck) / (next.offsetHeight * 0.85), 0, 1);
-          card.style.transform = 'scale(' + (1 - p * 0.06).toFixed(4) + ')';
-          card.style.opacity = (1 - p * 0.35).toFixed(3);
-        });
-      }
-      if (tl) {
-        var r = tl.getBoundingClientRect();
-        tl.style.setProperty('--fill', (clamp((innerHeight * 0.62 - r.top) / r.height, 0, 1) * 100).toFixed(1) + '%');
-      }
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', function () { activeId = ''; onScroll(); });
-    update();
-
-    // hero medallion tilt, tilt cards, magnetic buttons
-    var hero = $('#top'), medal = $('#medal');
-    if (fine && !calm) {
-      hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        medal.style.setProperty('--ry', (-10 + x * 26).toFixed(2) + 'deg'); medal.style.setProperty('--rx', (6 - y * 16).toFixed(2) + 'deg');
-      });
-      hero.addEventListener('pointerleave', function () { medal.style.removeProperty('--ry'); medal.style.removeProperty('--rx'); });
-      $$('.tilt').forEach(function (el) {
-        el.addEventListener('pointermove', function (e) {
-          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          el.style.transform = 'perspective(800px) rotateX(' + ((0.5 - y) * 14).toFixed(1) + 'deg) rotateY(' + ((x - 0.5) * 18).toFixed(1) + 'deg) translateY(-6px)';
-        });
-        el.addEventListener('pointerleave', function () { el.style.transform = ''; });
-      });
-      $$('.mag').forEach(function (b) {
-        b.addEventListener('pointermove', function (e) {
-          var r = b.getBoundingClientRect();
-          b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px';
-        });
-        b.addEventListener('pointerleave', function () { b.style.translate = ''; });
-      });
-    }
-
-    // skills: 3D drum carousel
-    var scene = $('#scene'), drum = $('#drum'), cards = $$('.sk', drum), N = cards.length, step = 360 / N;
-    var R = 0, ang = 0, target = 0, dragging = false, lastX = 0, hovering = false, visible = true;
-    function layout() {
-      var w = cards[0].offsetWidth;
-      R = Math.round((w / 2 + 18) / Math.tan(Math.PI / N));
-      cards.forEach(function (c, i) { c.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)'; });
-    }
-    function draw() {
-      drum.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + ang.toFixed(2) + 'deg)';
-      cards.forEach(function (c, i) {
-        var a = ((i * step + ang) % 360 + 360) % 360, k = (Math.cos(a * Math.PI / 180) + 1) / 2;
-        c.style.opacity = (0.3 + 0.7 * k).toFixed(2);
-        c.classList.toggle('front', k > 0.985);
-      });
-    }
-    function loop() {
-      if (visible) {
-        if (!dragging && !hovering && !calm) target -= 0.14;
-        ang += (target - ang) * 0.12;
-        draw();
-      }
-      requestAnimationFrame(loop);
-    }
-    function snap(dir) { target = Math.round(target / step) * step + dir * step; }
-    layout(); draw(); requestAnimationFrame(loop);
-    addEventListener('resize', layout);
-    $('#prev').addEventListener('click', function () { snap(1); });
-    $('#next').addEventListener('click', function () { snap(-1); });
-    scene.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; scene.setPointerCapture(e.pointerId); });
-    scene.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; target += dx * 0.32; });
-    scene.addEventListener('pointerup', function () { dragging = false; });
-    scene.addEventListener('pointercancel', function () { dragging = false; });
-    scene.addEventListener('mouseenter', function () { hovering = true; });
-    scene.addEventListener('mouseleave', function () { hovering = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(scene);
-
-    // client carousel
-    var track = $('#clTrack'), clHover = false;
-    function clStep(dir) {
-      var w = $('.cl', track).offsetWidth + 21;
-      if (dir > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0 });
-      else track.scrollBy({ left: dir * w });
-    }
-    $('#clPrev').addEventListener('click', function () { clStep(-1); });
-    $('#clNext').addEventListener('click', function () { clStep(1); });
-    track.addEventListener('mouseenter', function () { clHover = true; });
-    track.addEventListener('mouseleave', function () { clHover = false; });
-    if (!calm) setInterval(function () { if (!clHover && !document.hidden) { var r = track.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) clStep(1); } }, 3500);
-
-    // ring counters
-    if ('IntersectionObserver' in window && !calm) {
-      var seen = new WeakSet();
-      var rio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting || seen.has(e.target)) return; seen.add(e.target);
-          var s = $('strong', e.target), t = parseInt(s.getAttribute('data-count'), 10), suf = s.getAttribute('data-suffix') || '', st = performance.now();
-          (function tick(now) { var p = clamp((now - st) / 1500, 0, 1); s.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))) + (p >= 1 ? suf : ''); if (p < 1) requestAnimationFrame(tick); })(st);
-        });
-      }, { threshold: 0.5 });
-      $$('.rg').forEach(function (el) { rio.observe(el); });
-    }
-
-    // cursor follower
-    var cur = $('#cursor');
-    if (cur && fine && !calm) {
-      var cx = 0, cy = 0, tx = 0, ty = 0;
-      addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
-      document.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
-      document.addEventListener('pointerover', function (e) { cur.classList.toggle('big', !!e.target.closest('a, button, .sk, .cl, .mq-card')); });
-      (function follow() { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)'; requestAnimationFrame(follow); })();
-    }
-
-    // GitHub: refresh repo cards from the public API (static cards stay if the request fails)
-    (function githubRepos() {
-      var grid = $('#ghGrid'), meta = $('#ghMeta');
-      if (!grid || !window.fetch) return;
-      fetch('https://api.github.com/users/Shakthivel-spec/repos?per_page=30&sort=updated').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (list) {
-        var repos = list.filter(function (r) { return !r.fork; }).slice(0, 8);
-        if (!repos.length) return;
-        grid.textContent = '';
-        repos.forEach(function (r) {
-          var a = document.createElement('a'); a.className = 'repo'; a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          var ic = document.createElement('span'); ic.className = 'repo-ic'; ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-          var b = document.createElement('b'); b.textContent = r.name;
-          var m = document.createElement('span'); m.className = 'repo-meta';
-          var d = document.createElement('i'); d.className = 'ldot'; m.appendChild(d); m.appendChild(document.createTextNode(r.language || 'Repository'));
-          var g = document.createElement('span'); g.className = 'repo-go'; g.textContent = 'View repo \u2192';
-          a.appendChild(ic); a.appendChild(b); a.appendChild(m); a.appendChild(g); grid.appendChild(a);
-        });
-        if (meta) meta.textContent = repos.length + ' public repositories';
-      }).catch(function () {});
-    })();
-
-    // flip cards: tap toggles on touch
-    $$('.flip').forEach(function (f) { f.addEventListener('click', function () { f.classList.toggle('on'); }); });
-  })();
-  </script>
+  <script type="module" src="src/main.js?v=2"></script>
+  <noscript><style>html.js.locked{overflow:auto}#splash-root{display:none}html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
