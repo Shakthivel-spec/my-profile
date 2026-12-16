@@ -46,7 +46,7 @@ export function GithubPanel() {
   }, [attempt]);
 
   const meta = state === 'loading' ? 'Fetching repositories…' : state === 'ready' ? repos.length + ' public repositories' : 'Saved list';
-  return html`<div className="gh glass">
+  return html`<div className="gh">
     <div className="gh-head">
       <div className="gh-id"><i><${Icon} name="github" /></i><div><b>@${OWNER}</b><small>${meta}</small></div></div>
       <${Button} href=${'https://github.com/' + OWNER} target="_blank" rel="noopener noreferrer">View GitHub profile<//>

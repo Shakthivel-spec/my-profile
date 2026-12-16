@@ -60,5 +60,5 @@ export function CopyButton({ text, label = 'Copy', what = 'Email address' }) {
 }
 
 export function ProjectButton({ id, name }) {
-  return html`<${Button} variant="glass" size="sm" icon="arrow" aria-haspopup="dialog" onClick=${() => openModal({ kind: 'project', id })}>View details<span className="sr-only"> for ${name}</span><//>`;
+  return html`<${Button} variant="icon" icon="ne" aria-haspopup="dialog" aria-label=${'View details for ' + name} onClick=${() => openModal({ kind: 'project', id })} />`;
 }

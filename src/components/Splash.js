@@ -48,16 +48,15 @@ function SjLogo({ progress, reduce }) {
   return html`<div className="sj" style=${{ '--s': '132px' }}>
     <span className="sj-glow"></span>
     <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style=${{ animation: 'spin 6s linear infinite' }}>
-      <circle cx="60" cy="60" r="58" stroke="#a78bfa" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="34 330" strokeLinecap="round" />
+      <circle cx="60" cy="60" r="58" style=${{ stroke: 'var(--accent)' }} strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="34 330" strokeLinecap="round" />
     </svg>
-    <svg viewBox="0 0 120 120" fill="none" className="ring-prog" aria-hidden="true" style=${{ filter: 'drop-shadow(0 0 5px rgba(167,139,250,.55))' }}>
-      <circle cx="60" cy="60" r="52" stroke="rgba(167,139,250,.16)" strokeWidth="4" />
-      <${motion.circle} cx="60" cy="60" r="52" stroke="#a78bfa" strokeWidth="4" strokeLinecap="round" style=${{ pathLength: arc }} />
+    <svg viewBox="0 0 120 120" fill="none" className="ring-prog" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.14)" strokeWidth="4" />
+      <${motion.circle} cx="60" cy="60" r="52" strokeWidth="4" strokeLinecap="butt" style=${{ pathLength: arc, stroke: 'var(--accent)' }} />
     </svg>
     <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style=${{ width: '56%', height: '56%', position: 'relative' }}>
-      <defs><linearGradient id="sjg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e9d5ff" /><stop offset="1" stopColor="#8b5cf6" /></linearGradient></defs>
-      <${motion.path} d="M47 33C47 22 18 22 18 37C18 51 47 47 47 63C47 78 16 78 16 64" stroke="url(#sjg)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.15)} />
-      <${motion.path} d="M66 28H90M80 28V62C80 79 58 80 55 65" stroke="url(#sjg)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.6)} />
+      <${motion.path} d="M47 33C47 22 18 22 18 37C18 51 47 47 47 63C47 78 16 78 16 64" stroke="#f4f2ec" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.15)} />
+      <${motion.path} d="M66 28H90M80 28V62C80 79 58 80 55 65" style=${{ stroke: 'var(--accent)' }} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" ...${draw(0.6)} />
     </svg>
   </div>`;
 }

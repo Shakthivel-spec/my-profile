@@ -6,7 +6,7 @@ export function Skeleton({ w, h, r, className = '', style }) {
 }
 
 export function RepoSkeleton() {
-  return html`<div className="skel-card glass" aria-hidden="true">
+  return html`<div className="skel-card" aria-hidden="true">
     <${Skeleton} w="42px" h="42px" r="13px" />
     <${Skeleton} w="70%" h="16px" />
     <${Skeleton} w="40%" h="12px" />

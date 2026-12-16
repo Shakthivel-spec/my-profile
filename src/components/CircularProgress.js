@@ -1,16 +1,14 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { html } from '../lib/html.js';
 
 /** SVG ring whose arc length follows `progress` (a number or a MotionValue between 0 and 1). */
 export function Ring({ progress, stroke = 9, className = "cp-svg" }) {
-  const id = useId().replace(/:/g, "");
   const r = (100 - stroke) / 2;
-  const shown = useTransform(progress, (v) => (v > 0.002 ? 1 : 0)); // round caps would draw a dot at 0
+  const shown = useTransform(progress, (v) => (v > 0.002 ? 1 : 0)); // avoid a stray mark at 0
   return html`<svg viewBox="0 0 100 100" className=${className} aria-hidden="true">
-    <defs><linearGradient id=${id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c4b5fd" /><stop offset="1" stopColor="#7c3aed" /></linearGradient></defs>
     <circle className="track" cx="50" cy="50" r=${r} strokeWidth=${stroke} />
-    <${motion.circle} className="bar" cx="50" cy="50" r=${r} strokeWidth=${stroke} stroke=${'url(#' + id + ')'} style=${{ pathLength: progress, opacity: shown }} />
+    <${motion.circle} className="bar" cx="50" cy="50" r=${r} strokeWidth=${stroke} style=${{ pathLength: progress, opacity: shown, stroke: 'var(--accent)' }} />
   </svg>`;
 }
 
@@ -27,7 +25,7 @@ export function Stat({ value, suffix = '', label, caption }) {
     const c = animate(p, 1, { duration: 1.6, ease: [0.16, 1, 0.3, 1] });
     return () => c.stop();
   }, [inView, reduce]);
-  return html`<${motion.div} ref=${ref} className="rg glass" initial=${{ opacity: 0, y: 28 }} whileInView=${{ opacity: 1, y: 0 }} viewport=${{ once: true, amount: 0.3 }} transition=${{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+  return html`<${motion.div} ref=${ref} className="rg" initial=${{ opacity: 0, y: 28 }} whileInView=${{ opacity: 1, y: 0 }} viewport=${{ once: true, amount: 0.3 }} transition=${{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
     <div className="cp" role="img" aria-label=${value + suffix + ' ' + label}>
       <${Ring} progress=${p} />
       <${motion.span} className="cp-val" aria-hidden="true">${text}<//>

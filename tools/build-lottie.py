@@ -16,7 +16,7 @@ def rgb(h, a=1):
     return [round(int(h[i:i + 2], 16) / 255, 3) for i in (0, 2, 4)] + [a]
 
 
-VIOLET, LILAC, PALE, INK, PANEL = '#8b5cf6', '#a78bfa', '#e9d5ff', '#120f24', '#1b1535'
+VIOLET, LILAC, PALE, INK, PANEL = '#c6e33a', '#e8e6df', '#ffffff', '#0f0f10', '#1a1a1c'  # names kept from the first palette: VIOLET is now the lime accent
 EMERALD, EM_LIGHT = '#34d399', '#a7f3d0'
 ROSE, ROSE_LIGHT = '#fb7185', '#fecdd3'
 

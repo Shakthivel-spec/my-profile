@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shakthivel &bull; Full-Stack Software Developer</title>
+<title>Shakthivel &bull; Software Developer</title>
 <meta name="description" content="Shakthivel, Software Developer with 5+ years of experience in PHP / Laravel, Node.js, React and React Native. Based in Chennai, India.">
-<meta name="theme-color" content="#07060d">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://shakthivel-spec.github.io/my-profile/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%236d28d9'/%3E%3Ctext x='50' y='66' font-size='44' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b0b0c'/%3E%3Ctext x='50' y='66' font-size='44' font-family='sans-serif' font-weight='bold' fill='%23c6e33a' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
 <script type="importmap">
 { "imports": {
   "react": "./vendor/react.js",
@@ -24,7 +24,7 @@
   "lottie": "./vendor/lottie.js"
 } }
 </script>
-<link rel="modulepreload" href="src/main.js?v=2">
+<link rel="modulepreload" href="src/main.js?v=3">
 <script>
   // The page is complete HTML without scripts. This only guards the splash: if the module app cannot start, the splash must not linger.
   (function () {
@@ -44,181 +44,187 @@
 </script>
 </head>
 <body>
-  <a class="skip" href="#skills">Skip to content</a>
-  <div class="bg-layers" aria-hidden="true"><i></i><i></i></div>
+  <a class="skip" href="#profile">Skip to content</a>
 
   <!-- Boot screen: pure CSS, replaced by the React splash as soon as the app starts -->
   <div id="splash-root" data-react="Splash"><div class="splash" role="status" aria-label="Loading portfolio"><div class="boot-ring"><span>SJ</span></div></div></div>
   <div id="overlay-root" data-react="Overlays"></div>
 
-  <header class="nav glass">
-    <a href="#top" class="brand" aria-label="Shakthivel, home"><span class="brand-mark">SJ</span><span>Shakthivel</span></a>
-    <nav class="links" id="links" aria-label="Main">
-      <span class="pill" id="pill"></span>
-      <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-cta">
-      <span data-react="CvButton" data-props='{"variant":"glass","size":"sm"}'><a class="btn btn-glass btn-sm" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a></span>
-      <a class="btn btn-primary btn-sm" href="#contact">Let's talk</a>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="brand" aria-label="Shakthivel, home"><span class="brand-mark">S<i>J</i></span><span>Shakthivel</span></a>
+      <nav class="links" id="links" aria-label="Main">
+        <a href="#top">Index</a><a href="#profile">Profile</a><a href="#skills">Expertise</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <span data-react="CvButton" data-props='{"variant":"glass","size":"sm","label":"Resume PDF"}'><a class="btn btn-glass btn-sm" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Resume PDF</a></span>
+      </div>
     </div>
   </header>
 
   <nav class="dock glass" id="dock" aria-label="Sections">
     <a href="#top" aria-label="Home"><span>Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
-    <a href="#skills" aria-label="Skills"><span>Skills</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></a>
-    <a href="#projects" aria-label="Projects"><span>Projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></a>
+    <a href="#profile" aria-label="Profile"><span>Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <a href="#skills" aria-label="Expertise"><span>Expertise</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></a>
+    <a href="#projects" aria-label="Work"><span>Work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg></a>
     <a href="#github" aria-label="GitHub"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
     <a href="#experience" aria-label="Experience"><span>Experience</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></a>
-    <a href="#glance" aria-label="At a glance"><span>At a glance</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg></a>
     <a href="#contact" aria-label="Contact"><span>Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></a>
   </nav>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="top" data-sec aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap hero-grid">
-        <div class="hero-copy glass" data-anim="left">
-          <h1><span>Full-Stack</span><span class="gt">Software Developer</span></h1>
-          <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
+        <div class="hero-copy" data-anim="left">
+          <div class="eyebrow-line">Software Developer &middot; Chennai</div>
+          <h1>Shakthivel</h1>
+          <p class="tagline">Full-stack software, built from database to deployment.</p>
           <p class="lead">Laravel, Node.js and React for enterprise and government teams.</p>
+          <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
           <div class="cta">
-            <a class="btn btn-primary" href="#projects">View projects
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <span data-react="CvButton" data-props='{"variant":"glass"}'><a class="btn btn-glass" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Download CV</a></span>
-          </div>
-          <div class="social">
-            <a href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-            <a href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-            <a href="mailto:shakthivel801@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></a>
+            <a class="btn btn-primary" href="#projects">View work</a>
+            <a class="btn btn-glass" href="#contact">Contact me</a>
           </div>
         </div>
         <div class="hero-art" id="heroArt" data-anim="zoom" data-react="HeroArt">
-          <div class="code-card glass"><div class="code-meta"><span style="display:flex;align-items:center;gap:.7rem"><span class="sj-mini">SJ</span><span><b>Software Developer</b><br>Laravel &middot; Node.js &middot; React</span></span></div></div>
+          <div class="device"><div class="device-screen"><div style="aspect-ratio:4/3;background:#0d0d0e"></div></div><div class="device-base"></div><div class="device-cap"><span>Laravel &middot; Node.js &middot; React</span><span>In22 Labs</span></div></div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <div class="wrap strip-in">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5+ years in development</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>E-governance &amp; enterprise systems</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M6 19h6"/></svg>Web &middot; Mobile &middot; AI</div>
         </div>
       </div>
     </section>
 
-    <div class="mq" aria-hidden="true">
-      <div class="mq-row"><div class="mq-in">
-        <div class="mq-card"><span class="tile">Lv</span><b>Laravel</b></div><div class="mq-card"><span class="tile">JS</span><b>Node.js</b></div><div class="mq-card"><span class="tile">Re</span><b>React</b></div><div class="mq-card"><span class="tile">RN</span><b>React Native</b></div><div class="mq-card"><span class="tile">php</span><b>PHP</b></div><div class="mq-card"><span class="tile">Py</span><b>Python</b></div><div class="mq-card"><span class="tile">API</span><b>FastAPI</b></div><div class="mq-card"><span class="tile">SQL</span><b>MySQL</b></div>
-      </div></div>
-      <div class="mq-row rev"><div class="mq-in">
-        <div class="mq-card"><span class="tile">Mo</span><b>MongoDB</b></div><div class="mq-card"><span class="tile">&lt;/&gt;</span><b>REST APIs</b></div><div class="mq-card"><span class="tile">AI</span><b>RAG / LLM</b></div><div class="mq-card"><span class="tile">Git</span><b>Git</b></div><div class="mq-card"><span class="tile">JS</span><b>JavaScript</b></div><div class="mq-card"><span class="tile">H5</span><b>HTML</b></div><div class="mq-card"><span class="tile">CSS</span><b>CSS</b></div><div class="mq-card"><span class="tile">Lv</span><b>Laravel</b></div>
-      </div></div>
-    </div>
-
-    <section class="block" id="skills" data-sec>
-      <div class="wrap">
-        <div class="title-c" data-anim="up"><span class="eyebrow"><em>01</em>Skills</span><h2 class="title">Tools I <span class="gt">build with</span></h2></div>
-        <div class="drum-scene" id="scene">
-          <div class="drum" id="drum" role="list" aria-label="Skills">
-            <div class="sk" role="listitem"><span class="tile">php</span><b>PHP</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">Lv</span><b>Laravel</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">JS</span><b>Node.js</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">Py</span><b>Python</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">API</span><b>FastAPI</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">&lt;/&gt;</span><b>REST APIs</b><small>Backend</small></div>
-            <div class="sk" role="listitem"><span class="tile">JS</span><b>JavaScript</b><small>Frontend</small></div>
-            <div class="sk" role="listitem"><span class="tile">Re</span><b>React.js</b><small>Frontend</small></div>
-            <div class="sk" role="listitem"><span class="tile">RN</span><b>React Native</b><small>Mobile</small></div>
-            <div class="sk" role="listitem"><span class="tile">H5</span><b>HTML</b><small>Frontend</small></div>
-            <div class="sk" role="listitem"><span class="tile">CSS</span><b>CSS</b><small>Frontend</small></div>
-            <div class="sk" role="listitem"><span class="tile">SQL</span><b>MySQL</b><small>Database</small></div>
-            <div class="sk" role="listitem"><span class="tile">Mo</span><b>MongoDB</b><small>Database</small></div>
-            <div class="sk" role="listitem"><span class="tile">AI</span><b>RAG / LLM</b><small>AI</small></div>
-            <div class="sk" role="listitem"><span class="tile">Git</span><b>Git</b><small>Tools</small></div>
+    <!-- 01 PROFILE -->
+    <section class="band light" id="profile" data-sec>
+      <div class="wrap sec-grid">
+        <div data-anim="up"><div class="sec-label">01 / Profile</div><h2 class="sec-title">About Me</h2></div>
+        <div data-anim="up" style="--d:100ms">
+          <div class="profile">
+            <p>Software Developer with 5+ years of experience in PHP / Laravel, Node.js, React and React Native. I build and ship e-governance, enterprise and AI systems at In22 Labs in Chennai, and before that built Laravel and React applications for clients at Divinfosys in Madurai.</p>
+            <div class="pull"><q>Own features from database design and REST APIs to the interface and production deployment.</q></div>
+          </div>
+          <div class="meta-row">
+            <div><small>Location</small><b>Chennai, India</b></div>
+            <div><small>Experience</small><b>5+ years</b></div>
+            <div><small>Availability</small><b>Open to roles &amp; projects</b></div>
           </div>
         </div>
-        <div class="drum-ctl" data-anim="up">
-          <button class="arrow" id="prev" aria-label="Previous skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="arrow" id="drumToggle" aria-pressed="false" aria-label="Pause auto-rotation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
-          <button class="arrow" id="next" aria-label="Next skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <p class="hint" style="text-align:center;margin-top:.6rem">Drag the drum or use the arrows</p>
-        <div class="cats">
-          <div class="cat glass" data-anim="up" style="--d:0ms"><h3>Backend &amp; APIs</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span></div></div>
-          <div class="cat glass" data-anim="up" style="--d:100ms"><h3>Frontend &amp; Mobile</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
-          <div class="cat glass" data-anim="up" style="--d:200ms"><h3>Data, AI &amp; Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">RAG / LLM</span><span class="chip">Git</span></div></div>
-        </div>
       </div>
     </section>
 
-    <section class="block" id="projects" data-sec>
-      <div class="wrap">
-        <div data-anim="up"><span class="eyebrow"><em>02</em>Projects</span><h2 class="title">Selected work at <span class="gt">In22 Labs</span></h2></div>
-        <div class="deck" id="deck">
-          <article class="dk" style="--i:0">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">01</span><div class="iso-stack"><i style="--z:3">Node.js</i><i style="--z:2">React.js</i><i style="--z:1">React Native</i><i style="--z:0">REST APIs</i></div></div>
-            <div class="dk-body"><span class="dk-tag">Web + Android</span><h3>Team22 HRMS</h3><p>HR platform with a React web app and a React Native Android app.</p>
-              <div class="chips"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">REST APIs</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"hrms","name":"Team22 HRMS"}'></span></div>
-          </article>
-          <article class="dk" style="--i:1">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">02</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">MySQL</i><i style="--z:1">Queues</i><i style="--z:0">Supervisor</i></div></div>
-            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM Finance</h3><p>Fund-flow system with multi-stage approvals and Tally integration.</p>
-              <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Queues</span><span class="chip">Supervisor</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nhm-finance","name":"NHM Finance"}'></span></div>
-          </article>
-          <article class="dk" style="--i:2">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">03</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">Sanctum</i><i style="--z:1">FCM</i><i style="--z:0">PHPUnit</i></div></div>
-            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM-HMIS</h3><p>Inspection workflows, mobile APIs and push notifications.</p>
-              <div class="chips"><span class="chip">Laravel</span><span class="chip">Sanctum</span><span class="chip">FCM</span><span class="chip">PHPUnit</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nhm-hmis","name":"NHM-HMIS"}'></span></div>
-          </article>
-          <article class="dk" style="--i:3">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">04</span><div class="iso-stack"><i style="--z:3">Laravel</i><i style="--z:2">FastAPI</i><i style="--z:1">Qdrant</i><i style="--z:0">Docker</i></div></div>
-            <div class="dk-body"><span class="dk-tag">AI</span><h3>TN-FD Knowledge Intelligence</h3><p>RAG chat and natural-language-to-SQL over structured data.</p>
-              <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">Docker</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"tn-fd","name":"TN-FD Knowledge Intelligence"}'></span></div>
-          </article>
-          <article class="dk" style="--i:4">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">05</span><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">FastAPI</i><i style="--z:0">Claude API</i></div></div>
-            <div class="dk-body"><span class="dk-tag">AI</span><h3>Tender Intelligence</h3><p>AI analysis and search over scraped tenders.</p>
-              <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Claude API</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"tender","name":"Tender Intelligence"}'></span></div>
-          </article>
-          <article class="dk" style="--i:5">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">06</span><div class="iso-stack"><i style="--z:2">Laravel</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
-            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM-TN PMIS</h3><p>Program management workflows, reports and dashboards.</p>
-              <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"pmis","name":"NHM-TN PMIS"}'></span></div>
-          </article>
-          <article class="dk" style="--i:6">
-            <div class="dk-art" aria-hidden="true"><span class="dk-num">07</span><div class="iso-stack"><i style="--z:2">CodeIgniter 4</i><i style="--z:1">PHP</i><i style="--z:0">MySQL</i></div></div>
-            <div class="dk-body"><span class="dk-tag">E-governance</span><h3>NHM Nippon</h3><p>Admin modules and mobile API changes from a security audit.</p>
-              <div class="chips"><span class="chip">CodeIgniter 4</span><span class="chip">PHP</span><span class="chip">MySQL</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nippon","name":"NHM Nippon"}'></span></div>
-          </article>
-        </div>
-        <div class="cl-wrap" data-anim="up">
-          <div class="cl-head">
-            <h3>Client work<small>Divinfosys, Aug 2021 &ndash; Nov 2025</small></h3>
-            <div class="cl-btns">
-              <button class="arrow" id="clPrev" aria-label="Previous client project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-              <button class="arrow" id="clNext" aria-label="Next client project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <!-- 02 EXPERTISE -->
+    <section class="band dark" id="skills" data-sec>
+      <div class="wrap sec-grid">
+        <div data-anim="up"><div class="sec-label">02 / Expertise</div><h2 class="sec-title">Technical Expertise</h2><p class="sec-note">The stack I use to deliver production systems.</p></div>
+        <div>
+          <div class="cols">
+            <div class="col" data-anim="up">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Frontend</h3>
+              <ul><li>JavaScript</li><li>React.js</li><li>React Native</li><li>HTML</li><li>CSS</li></ul>
+            </div>
+            <div class="col" data-anim="up" style="--d:90ms">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>Backend</h3>
+              <ul><li>PHP</li><li>Laravel</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>REST APIs</li></ul>
+            </div>
+            <div class="col" data-anim="up" style="--d:180ms">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</h3>
+              <ul><li>MySQL</li><li>MongoDB</li></ul>
+            </div>
+            <div class="col" data-anim="up" style="--d:270ms">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg>AI &amp; Tools</h3>
+              <ul><li>RAG</li><li>LLM integration</li><li>Git</li></ul>
             </div>
           </div>
-          <ul class="cl-track" id="clTrack">
-            <li class="cl glass"><span class="cl-n">01</span><b>Shopyfest</b><small>E-commerce backend and payments.</small></li>
-            <li class="cl glass"><span class="cl-n">02</span><b>Bea Site</b><small>Bharath Electronics e-commerce.</small></li>
-            <li class="cl glass"><span class="cl-n">03</span><b>Amazon Seller Center</b><small>Listing and inventory automation.</small></li>
-            <li class="cl glass"><span class="cl-n">04</span><b>Navilu LMS</b><small>Zoho Bigin lead management.</small></li>
-            <li class="cl glass"><span class="cl-n">05</span><b>Project Blue</b><small>Google Campaign API lead uploads.</small></li>
-            <li class="cl glass"><span class="cl-n">06</span><b>Eprice Track</b><small>Competitor price tracking.</small></li>
-            <li class="cl glass"><span class="cl-n">07</span><b>AWS Scraper Tool</b><small>Selenium and MongoDB scraper.</small></li>
-            <li class="cl glass"><span class="cl-n">08</span><b>Protocol Hero</b><small>Task and protocol management.</small></li>
-          </ul>
+          <div class="rings" id="glance" data-react="Stats">
+            <div class="rg"><div class="cp"><span class="cp-val">5+</span></div><div><b>Years</b><small>Since Aug 2021</small></div></div>
+            <div class="rg"><div class="cp"><span class="cp-val">7</span></div><div><b>Systems</b><small>At In22 Labs</small></div></div>
+            <div class="rg"><div class="cp"><span class="cp-val">8</span></div><div><b>Client projects</b><small>At Divinfosys</small></div></div>
+            <div class="rg"><div class="cp"><span class="cp-val">4</span></div><div><b>Org levels</b><small>NHM Finance reports</small></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="github" data-sec>
-      <div class="wrap">
-        <div data-anim="up"><span class="eyebrow"><em>03</em>GitHub</span><h2 class="title">Code on <span class="gt">GitHub</span></h2></div>
+    <!-- 03 WORK -->
+    <section class="band light" id="projects" data-sec>
+      <div class="wrap sec-grid">
+        <div data-anim="up"><div class="sec-label">03 / Work</div><h2 class="sec-title">Selected Work</h2><p class="sec-note">Systems delivered at In22 Labs.</p></div>
+        <div>
+          <div class="work-list">
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Node.js</i><i>React.js</i><i>React Native</i><i>REST APIs</i></div>
+              <div class="w-main"><span class="w-no">01 / <span>Web + Android</span></span><h3>Team22 HRMS</h3><p>HR platform with a React web app and a React Native Android app.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Node.js, React.js, React Native, REST APIs</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"hrms","name":"Team22 HRMS"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>MySQL</i><i>Queues</i><i>Supervisor</i></div>
+              <div class="w-main"><span class="w-no">02 / <span>E-governance</span></span><h3>NHM Finance</h3><p>Fund-flow system with multi-stage approvals and Tally integration.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Laravel, MySQL, Queues, Supervisor</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nhm-finance","name":"NHM Finance"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>Sanctum</i><i>FCM</i><i>PHPUnit</i></div>
+              <div class="w-main"><span class="w-no">03 / <span>E-governance</span></span><h3>NHM-HMIS</h3><p>Inspection workflows, mobile APIs and push notifications.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Laravel, Sanctum, FCM, PHPUnit</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nhm-hmis","name":"NHM-HMIS"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>FastAPI</i><i>Qdrant</i><i>Docker</i></div>
+              <div class="w-main"><span class="w-no">04 / <span>AI</span></span><h3>TN-FD Knowledge Intelligence</h3><p>RAG chat and natural-language-to-SQL over structured data.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Laravel, FastAPI, Qdrant, Docker</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"tn-fd","name":"TN-FD Knowledge Intelligence"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>FastAPI</i><i>Claude API</i></div>
+              <div class="w-main"><span class="w-no">05 / <span>AI</span></span><h3>Tender Intelligence</h3><p>AI analysis and search over scraped tenders.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Laravel, FastAPI, Claude API</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"tender","name":"Tender Intelligence"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>PHP</i><i>MySQL</i></div>
+              <div class="w-main"><span class="w-no">06 / <span>E-governance</span></span><h3>NHM-TN PMIS</h3><p>Program management workflows, reports and dashboards.</p></div>
+              <div class="w-stack"><small>STACK</small><span>Laravel, PHP, MySQL</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"pmis","name":"NHM-TN PMIS"}'></span>
+            </article>
+            <article class="w-row" data-anim="up">
+              <div class="w-thumb" aria-hidden="true"><i>CodeIgniter 4</i><i>PHP</i><i>MySQL</i></div>
+              <div class="w-main"><span class="w-no">07 / <span>E-governance</span></span><h3>NHM Nippon</h3><p>Admin modules and mobile API changes from a security audit.</p></div>
+              <div class="w-stack"><small>STACK</small><span>CodeIgniter 4, PHP, MySQL</span></div>
+              <span data-react="ProjectButton" data-props='{"id":"nippon","name":"NHM Nippon"}'></span>
+            </article>
+          </div>
+
+          <div class="clients" data-anim="up">
+            <h3>Client work<small>Divinfosys, Aug 2021 &ndash; Nov 2025</small></h3>
+            <ul class="cl-grid">
+              <li class="cl"><span class="cl-n">01</span><b>Shopyfest</b><small>E-commerce backend and payments.</small></li>
+              <li class="cl"><span class="cl-n">02</span><b>Bea Site</b><small>Bharath Electronics e-commerce.</small></li>
+              <li class="cl"><span class="cl-n">03</span><b>Amazon Seller Center</b><small>Listing and inventory automation.</small></li>
+              <li class="cl"><span class="cl-n">04</span><b>Navilu LMS</b><small>Zoho Bigin lead management.</small></li>
+              <li class="cl"><span class="cl-n">05</span><b>Project Blue</b><small>Google Campaign API lead uploads.</small></li>
+              <li class="cl"><span class="cl-n">06</span><b>Eprice Track</b><small>Competitor price tracking.</small></li>
+              <li class="cl"><span class="cl-n">07</span><b>AWS Scraper Tool</b><small>Selenium and MongoDB scraper.</small></li>
+              <li class="cl"><span class="cl-n">08</span><b>Protocol Hero</b><small>Task and protocol management.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 GITHUB -->
+    <section class="band dark" id="github" data-sec>
+      <div class="wrap sec-grid">
+        <div data-anim="up"><div class="sec-label">04 / GitHub</div><h2 class="sec-title">Code on GitHub</h2><p class="sec-note">Live from the GitHub API.</p></div>
         <div data-anim="up" id="githubRoot" data-react="GithubPanel">
-          <div class="gh glass">
+          <div class="gh">
             <div class="gh-head"><div class="gh-id"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></i><div><b>@Shakthivel-spec</b><small>Public repositories</small></div></div>
               <a class="btn btn-primary" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer">View GitHub profile</a></div>
             <div class="gh-grid">
@@ -232,78 +238,88 @@
       </div>
     </section>
 
-    <section class="block" id="experience" data-sec>
-      <div class="wrap">
-        <div data-anim="up"><span class="eyebrow"><em>04</em>Experience</span><h2 class="title">Where I've <span class="gt">worked</span></h2></div>
-        <div class="xp-grid">
-          <div class="xp-side">
-            <button class="flip" data-anim="left" aria-label="Education details"><span class="flip-in">
-              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><b>Education</b><small>Tap to flip</small></span>
-              <span class="face back"><b>B.Tech, Information Technology</b><span>SCSVMV University, Kanchipuram<br>2013 &ndash; 2017 &middot; GPA 7.4</span></span></span></button>
-            <button class="flip" data-anim="left" style="--d:120ms" aria-label="Certification details"><span class="flip-in">
-              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><b>Certifications</b><small>Tap to flip</small></span>
-              <span class="face back"><b>AI Foundations &middot; Claude 101</b><span>OpenAI Academy<br>Anthropic &middot; Aug 2026</span></span></span></button>
-            <button class="flip" data-anim="left" style="--d:240ms" aria-label="Award details"><span class="flip-in">
-              <span class="face front"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>Awards</b><small>Tap to flip</small></span>
-              <span class="face back"><b>Good Job Award &middot; Good Developer</b><span>Amazon Seller Account Handling, May 2023<br>Technical Integration Support, May 2024</span></span></span></button>
-          </div>
+    <!-- 05 EXPERIENCE + 06 APPROACH -->
+    <div class="split">
+      <section class="band dark" id="experience" data-sec>
+        <div class="pane l">
+          <div class="sec-label">05 / Experience</div>
+          <h2 style="margin:1.6rem 0 2rem;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05">Career Journey</h2>
           <div class="tl" id="tl">
-            <div class="tl-line"><div class="tl-fill"></div></div>
-            <div class="tl-item glass" data-anim="up">
-              <span class="tl-date">Jan 2026 &ndash; Present</span><h3>Software Developer</h3><div class="tl-co">In22 Labs, Chennai</div>
+            <div class="tl-fill"></div>
+            <div class="tl-item first" data-anim="up">
+              <b>Software Developer</b><span class="tl-date">Jan 2026 &ndash; Present</span><div class="tl-co">In22 Labs, Chennai</div>
               <ul><li>Delivering 7 e-governance, enterprise and AI systems.</li><li>Owning features from database to UI to deployment.</li></ul>
             </div>
-            <div class="tl-item glass" data-anim="up">
-              <span class="tl-date">Aug 2021 &ndash; Nov 2025</span><h3>Web Developer</h3><div class="tl-co">Divinfosys, Madurai</div>
+            <div class="tl-item" data-anim="up">
+              <b>Web Developer</b><span class="tl-date">Aug 2021 &ndash; Nov 2025</span><div class="tl-co">Divinfosys, Madurai</div>
               <ul><li>Built Laravel and React apps for multiple clients; led a development team.</li><li>Payments, Amazon SP API and Zoho Bigin integrations.</li></ul>
             </div>
-            <div class="tl-item glass" data-anim="up">
-              <span class="tl-date">May 2017 &ndash; Aug 2021</span><h3>Retail Snacks Distribution Partner</h3><div class="tl-co">Self-employed &middot; Non-software</div>
+            <div class="tl-item" data-anim="up">
+              <b>Retail Snacks Distribution Partner</b><span class="tl-date">May 2017 &ndash; Aug 2021</span><div class="tl-co">Self-employed &middot; Non-software</div>
               <ul><li>Ran a distribution business across 4 districts before moving into web development.</li></ul>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="glance" data-sec>
-      <div class="wrap">
-        <div class="title-c" data-anim="up"><span class="eyebrow"><em>05</em>At a glance</span><h2 class="title">Experience in <span class="gt">numbers</span></h2></div>
-        <div class="rings" data-react="Stats">
-          <div class="rg glass"><div class="cp"><span class="cp-val">5+</span></div><b>Years</b><small>Since Aug 2021</small></div>
-          <div class="rg glass"><div class="cp"><span class="cp-val">7</span></div><b>Systems</b><small>At In22 Labs</small></div>
-          <div class="rg glass"><div class="cp"><span class="cp-val">8</span></div><b>Client projects</b><small>At Divinfosys</small></div>
-          <div class="rg glass"><div class="cp"><span class="cp-val">4</span></div><b>Org levels</b><small>NHM Finance reports</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="contact" data-sec>
-      <div class="wrap">
-        <div class="contact-card glass" data-anim="up">
-          <div class="contact-copy">
-            <span class="eyebrow"><em>06</em>Contact</span>
-            <h2>Let's build something <span class="gt">together</span></h2>
-            <p>Open to full-stack developer roles and projects. Send a message and it lands straight in my inbox.</p>
-            <div class="c-links">
-              <div class="c-link"><a class="c-main" href="mailto:shakthivel801@gmail.com"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></span><span>shakthivel801@gmail.com</span></a><span data-react="CopyButton" data-props='{"text":"shakthivel801@gmail.com"}'></span></div>
-              <div class="c-link"><a class="c-main" href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><span>LinkedIn</span></a></div>
-              <div class="c-link"><a class="c-main" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span><span>GitHub</span></a></div>
-              <div class="c-link"><a class="c-main" href="Shakthivel_Resume_ATS_Optimized.pdf" download><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span>Resume (PDF)</span></a></div>
-            </div>
+          <div class="cred" data-anim="up">
+            <div><h4>Education</h4><p>B.Tech, Information Technology<br>SCSVMV University, Kanchipuram<br>2013 &ndash; 2017 &middot; GPA 7.4</p></div>
+            <div><h4>Certifications</h4><p>AI Foundations (OpenAI Academy)<br>Claude 101 (Anthropic), Aug 2026</p></div>
+            <div><h4>Awards</h4><p>Good Job Award, May 2023<br>Good Developer, May 2024</p></div>
           </div>
-          <div id="contactForm" data-react="ContactForm">
-            <div class="form-card"><p>Prefer email? <a class="gt" href="mailto:shakthivel801@gmail.com">shakthivel801@gmail.com</a></p></div>
+        </div>
+      </section>
+      <section class="band light" id="approach" data-sec>
+        <div class="pane r">
+          <div class="sec-label">06 / Approach</div>
+          <h2 style="margin:1.6rem 0 2rem;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05">My Development Approach</h2>
+          <div class="steps">
+            <div class="step" data-anim="up"><span class="step-n">01</span><h3>Understand Requirements</h3><p>Break workflows such as multi-stage approvals and role-based access into clear modules.</p></div>
+            <div class="step" data-anim="up" style="--d:80ms"><span class="step-n">02</span><h3>Design Data &amp; APIs</h3><p>Model the database and define the REST APIs before the interface.</p></div>
+            <div class="step" data-anim="up" style="--d:160ms"><span class="step-n">03</span><h3>Build</h3><p>Laravel, Node.js and React features, with queued jobs for long-running work.</p></div>
+            <div class="step" data-anim="up" style="--d:240ms"><span class="step-n">04</span><h3>Test</h3><p>PHPUnit feature tests and Artisan commands for repeatable checks.</p></div>
+            <div class="step" data-anim="up" style="--d:320ms"><span class="step-n">05</span><h3>Secure &amp; Deploy</h3><p>Middleware hardening, security headers and production deployment on Linux.</p></div>
+            <div class="step" data-anim="up" style="--d:400ms"><span class="step-n">06</span><h3>Maintain</h3><p>Revise modules and APIs after security audits, with scheduled commands and request logging.</p></div>
           </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 07 CONTACT -->
+    <section class="band light" id="contact" data-sec>
+      <div class="wrap contact">
+        <div class="contact-copy" data-anim="up">
+          <div class="sec-label">07 / Contact</div>
+          <h2>Let's Build Together.</h2>
+          <p>Open to full-stack developer roles and projects. Send a message and it lands straight in my inbox.</p>
+          <div class="c-links">
+            <div class="c-link"><a class="c-main" href="mailto:shakthivel801@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></span><span>shakthivel801@gmail.com</span></a><span data-react="CopyButton" data-props='{"text":"shakthivel801@gmail.com"}'></span></div>
+            <div class="c-link"><a class="c-main" href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><span>LinkedIn</span></a></div>
+            <div class="c-link"><a class="c-main" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span><span>GitHub</span></a></div>
+            <div class="c-link"><a class="c-main" href="Shakthivel_Resume_ATS_Optimized.pdf" download><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><span>Resume (PDF)</span></a></div>
+          </div>
+        </div>
+        <div id="contactForm" data-anim="up" style="--d:100ms" data-react="ContactForm">
+          <div class="form-card"><p>Prefer email? <a href="mailto:shakthivel801@gmail.com"><u>shakthivel801@gmail.com</u></a></p></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap foot"><span>&copy; 2026 Shakthivel &middot; Chennai, India</span><a href="#top">Back to top &uarr;</a></div></footer>
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="brand" aria-label="Shakthivel, back to top"><span class="brand-mark">S<i>J</i></span><span>Shakthivel</span></a>
+      <nav class="links" aria-label="Footer">
+        <a href="#profile">Profile</a><a href="#skills">Expertise</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="foot-social">
+        <a href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+        <a href="mailto:shakthivel801@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></a>
+      </div>
+      <p class="copy">&copy; 2026 Shakthivel &middot; Chennai, India</p>
+    </div>
+  </footer>
   <span data-react="ScrollTop"></span>
 
-  <script type="module" src="src/main.js?v=2"></script>
+  <script type="module" src="src/main.js?v=3"></script>
   <noscript><style>html.js.locked{overflow:auto}#splash-root{display:none}html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
