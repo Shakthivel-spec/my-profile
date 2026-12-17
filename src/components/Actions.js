@@ -59,6 +59,7 @@ export function CopyButton({ text, label = 'Copy', what = 'Email address' }) {
   return html`<${Button} variant="ghost" size="sm" icon="copy" onClick=${onClick} status=${state === 'idle' ? undefined : state} statusText=${state === 'success' ? 'Copied' : 'Failed'}>${label}<//>`;
 }
 
-export function ProjectButton({ id, name }) {
+export function ProjectButton({ id, name, label }) {
+  if (label) return html`<${Button} variant="glass" icon="ne" aria-haspopup="dialog" onClick=${() => openModal({ kind: 'project', id })}>${label}<span className="sr-only"> for ${name}</span><//>`;
   return html`<${Button} variant="icon" icon="ne" aria-haspopup="dialog" aria-label=${'View details for ' + name} onClick=${() => openModal({ kind: 'project', id })} />`;
 }

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
 <script type="importmap">
 { "imports": {
   "react": "./vendor/react.js",
@@ -24,7 +24,7 @@
   "lottie": "./vendor/lottie.js"
 } }
 </script>
-<link rel="modulepreload" href="src/main.js?v=4">
+<link rel="modulepreload" href="src/main.js?v=5">
 <script>
   // The page is complete HTML without scripts. This only guards the splash: if the module app cannot start, the splash must not linger.
   (function () {
@@ -57,6 +57,7 @@
         <a href="#top">Index</a><a href="#profile">Profile</a><a href="#skills">Expertise</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-cta">
+        <button type="button" class="replay" id="replay" aria-label="Replay animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span>Replay Animation</span></button>
         <span data-react="CvButton" data-props='{"variant":"glass","size":"sm","label":"Resume PDF"}'><a class="btn btn-glass btn-sm" href="Shakthivel_Resume_ATS_Optimized.pdf" download>Resume PDF</a></span>
       </div>
     </div>
@@ -73,30 +74,118 @@
   </nav>
 
   <main>
-    <!-- HERO -->
-    <section class="hero" id="top" data-sec aria-label="Introduction">
-      <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy" data-anim="left">
-          <div class="eyebrow-line">Software Developer &middot; Chennai</div>
-          <h1>Shakthivel</h1>
-          <p class="tagline">Full-stack software, built from database to deployment.</p>
-          <p class="lead">Laravel, Node.js and React for enterprise and government teams.</p>
-          <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
-          <div class="cta">
-            <a class="btn btn-primary" href="#projects">View work</a>
-            <a class="btn btn-glass" href="#contact">Contact me</a>
+    <!-- SHOWCASE: scroll-driven 3D chapter carousel (plain stacked sections without JS) -->
+    <section class="showcase" id="top" data-sec aria-label="Introduction and highlights" style="--n:5">
+      <div class="pin">
+        <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cube-fx" id="cubeFx" aria-hidden="true"></div>
+        <div class="pin-progress" aria-hidden="true"><b id="pinBar"></b></div>
+
+        <!-- 01 HERO -->
+        <div class="cs" data-title="Hero">
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow-line">Software Developer &middot; Chennai</div>
+              <h1>Shakthivel</h1>
+              <p class="tagline">Full-stack software, built from database to deployment.</p>
+              <p class="lead">Laravel, Node.js and React for enterprise and government teams.</p>
+              <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
+              <div class="cta">
+                <a class="btn btn-primary" href="#projects">View work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-glass" href="#contact">Contact me</a>
+              </div>
+              <ul class="facts">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5+ years in development</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Enterprise systems</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Web &middot; Mobile &middot; AI</li>
+              </ul>
+            </div>
+            <div class="hero-art" id="heroArt" data-react="HeroArt">
+              <div class="stage"><div class="stage-slides"><div class="slide s0"><span class="sl-num">01</span><div class="sl-top"><span>Web + Android</span><span>1 / 5</span></div><div class="sl-bot"><b>Team22 HRMS</b><small>Human Resource Management System</small></div></div></div></div>
+            </div>
           </div>
         </div>
-        <div class="hero-art" id="heroArt" data-anim="zoom" data-react="HeroArt">
-          <div class="stage"><div class="stage-slides"><div class="slide s0"><span class="sl-num">01</span><div class="sl-top"><span>Web + Android</span><span>1 / 5</span></div><div class="sl-bot"><b>Team22 HRMS</b><small>Human Resource Management System</small></div></div></div></div>
+
+        <!-- 02 TENDER AI -->
+        <div class="cs" data-title="Tender AI">
+          <div class="wrap cs-split">
+            <div class="cs-copy">
+              <div class="eyebrow-line">02 / AI platform</div>
+              <h2 class="cs-title">Tender Intelligence</h2>
+              <p class="cs-lead">Tender search with AI-assisted analysis of scraped tender data.</p>
+              <ul class="cs-points">
+                <li>AI analysis using the Claude API and web research features through Laravel service classes.</li>
+                <li>Automated scraping workflows with run-status tracking, plus keyword-based search and notifications.</li>
+              </ul>
+              <div class="chips"><span class="chip">Laravel</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Claude API</span></div>
+              <div class="cta"><span data-react="ProjectButton" data-props='{"id":"tender","name":"Tender Intelligence","label":"View details"}'></span></div>
+            </div>
+            <div class="cs-art" aria-hidden="true"><span class="cs-big">02</span><div class="layers"><i>Claude API</i><i>FastAPI</i><i>Python</i><i>Laravel</i></div></div>
+          </div>
         </div>
-      </div>
-      <div class="hero-strip">
-        <div class="wrap strip-in">
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5+ years in development</div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>E-governance &amp; enterprise systems</div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M6 19h6"/></svg>Web &middot; Mobile &middot; AI</div>
+
+        <!-- 03 TEAM22 HRMS -->
+        <div class="cs" data-title="Team22 HRMS">
+          <div class="wrap cs-split">
+            <div class="cs-copy">
+              <div class="eyebrow-line">03 / Web + Android</div>
+              <h2 class="cs-title">Team22 HRMS</h2>
+              <p class="cs-lead">A React.js web application and a React Native Android app backed by Node.js REST APIs.</p>
+              <ul class="cs-points">
+                <li>Organization and employee management with role-based access control across web, mobile and backend.</li>
+                <li>Attendance with face authentication and geolocation, plus subscription management with organization-specific user limits.</li>
+                <li>Deployed to production and published on Google Play as Team22-HRMS.</li>
+              </ul>
+              <div class="chips"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">React Native</span><span class="chip">REST APIs</span></div>
+              <div class="cta"><span data-react="ProjectButton" data-props='{"id":"hrms","name":"Team22 HRMS","label":"View details"}'></span></div>
+            </div>
+            <div class="cs-art" aria-hidden="true"><span class="cs-big">03</span><div class="layers"><i>React Native</i><i>React.js</i><i>REST APIs</i><i>Node.js</i></div></div>
+          </div>
+        </div>
+
+        <!-- 04 CORE ENGINEERING STACK -->
+        <div class="cs" data-title="Core Engineering Stack">
+          <div class="wrap cs-stack">
+            <div class="eyebrow-line">04 / Expertise</div>
+            <h2 class="cs-title">Core Engineering Stack</h2>
+            <div class="stack-grid">
+              <div class="stk"><h3>Backend</h3><ul><li>PHP</li><li>Laravel</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>REST APIs</li></ul></div>
+              <div class="stk"><h3>Frontend</h3><ul><li>JavaScript</li><li>React.js</li><li>React Native</li><li>HTML</li><li>CSS</li></ul></div>
+              <div class="stk"><h3>Data</h3><ul><li>MySQL</li><li>MongoDB</li></ul></div>
+              <div class="stk"><h3>AI &amp; Tools</h3><ul><li>RAG</li><li>LLM integration</li><li>Git</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 CONTACT -->
+        <div class="cs" data-title="Contact">
+          <div class="wrap cs-contact">
+            <div class="eyebrow-line">05 / Contact</div>
+            <h2 class="cs-title">Let's Build Together.</h2>
+            <p class="cs-lead">Open to full-stack developer roles and projects. Send a message and it lands straight in my inbox.</p>
+            <a class="cs-mail" href="mailto:shakthivel801@gmail.com">shakthivel801@gmail.com</a>
+            <div class="cta">
+              <a class="btn btn-primary" href="#contact">Send a message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-glass" href="https://www.linkedin.com/in/shakthi-vel-078891142" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-glass" href="https://github.com/Shakthivel-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- chapter bar -->
+        <div class="chap" id="chap">
+          <div class="wrap chap-in">
+            <span class="chap-label">Chapters</span>
+            <div class="chap-list" role="group" aria-label="Chapters">
+              <button type="button" data-go="0"><b>01</b><span>Hero</span></button>
+              <button type="button" data-go="1"><b>02</b><span>Tender AI</span></button>
+              <button type="button" data-go="2"><b>03</b><span>Team22 HRMS</span></button>
+              <button type="button" data-go="3"><b>04</b><span>Core Engineering Stack</span></button>
+              <button type="button" data-go="4"><b>05</b><span>Contact</span></button>
+            </div>
+            <div class="chap-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="chap-cue" id="cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="16" rx="5"/><path d="M12 6v4"/><path d="M9 21l3 2 3-2" transform="translate(0 -3)"/></svg><span>Scroll to explore</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -319,7 +408,7 @@
   </footer>
   <span data-react="ScrollTop"></span>
 
-  <script type="module" src="src/main.js?v=4"></script>
+  <script type="module" src="src/main.js?v=5"></script>
   <noscript><style>html.js.locked{overflow:auto}#splash-root{display:none}html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
