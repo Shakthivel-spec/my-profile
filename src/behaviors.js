@@ -101,7 +101,7 @@ function showcase(calm) {
   const root = $('#top.showcase'); if (!root) return;
   const pin = $('.pin', root); const slides = $$('.cs', root); const N = slides.length;
   const chapBtns = $$('[data-go]', root); const segs = $$('.chap-segs i', root);
-  const bar = $('#pinBar'); const cue = $('#cue'); const replay = $('#replay');
+  const bar = $('#pinBar'); const cue = $('#cue');
   const navH = () => { const h = $('.nav'); return h ? h.offsetHeight : 0; };
   let idx = -1; let ticking = false;
 
@@ -191,13 +191,6 @@ function showcase(calm) {
 
   const goTo = (i) => scrollTo({ top: top() + span() * ((i + 0.5) / N), behavior: calm ? 'auto' : 'smooth' });
   chapBtns.forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
-
-  if (replay) replay.addEventListener('click', () => {
-    scrollTo({ top: top(), behavior: 'instant' });
-    slides.forEach((s) => s.classList.remove('is-active'));
-    void root.offsetWidth; // restart the assemble transition
-    idx = -1; setActive(0, true);
-  });
 
   setActive(Math.min(N - 1, Math.floor(progress() * N)), false);
   if (idx === 0) {
