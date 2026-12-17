@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { html } from '../lib/html.js';
 import { PROJECTS } from '../data/projects.js';
-import { Icon } from './Icons.js';
 import { LottiePlayer } from './LottiePlayer.js';
 
 // Background slides: one per project, built from the resume data (title, tag, stack). No invented screenshots.
@@ -15,13 +14,11 @@ export function HeroArt() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
-  const [paused, setPaused] = useState(false); // user pause button
   const [hold, setHold] = useState(false); // hover / focus
   const [visible, setVisible] = useState(true);
   const [onSlide, setOnSlide] = useState(true); // the showcase reports which chapter is showing
   const root = useRef(null);
-  const go = (n) => { setDir(n > i ? 1 : -1); setI(n); };
-  const running = !reduce && !paused && !hold && visible && onSlide;
+  const running = !reduce && !hold && visible && onSlide;
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || !root.current) return undefined;
@@ -58,12 +55,6 @@ export function HeroArt() {
     </div>
     <div className="stage-front">
       <${LottiePlayer} name="coding" loop still=${125} label="Animation of code being typed into an editor window" />
-    </div>
-    <div className="stage-ctl">
-      <div className="stage-dots">${SLIDES.map((p, n) => html`<button key=${p.id} type="button" className=${n === i ? 'on' : ''} aria-label=${'Show ' + p.title} aria-current=${n === i ? 'true' : undefined} onClick=${() => go(n)}>
-        ${n === i && running && html`<i key=${i} style=${{ animationDuration: DELAY + 'ms' }}></i>`}</button>`)}</div>
-      ${!reduce && html`<button type="button" className="stage-pause" aria-label=${paused ? 'Play slideshow' : 'Pause slideshow'} aria-pressed=${paused} onClick=${() => setPaused((v) => !v)}>
-        <${Icon} name=${paused ? 'right' : 'pause'} /></button>`}
     </div>
   </div>`;
 }

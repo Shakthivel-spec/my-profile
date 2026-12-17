@@ -92,7 +92,7 @@ function showcase(calm) {
   const root = $('#top.showcase'); if (!root) return;
   const pin = $('.pin', root); const slides = $$('.cs', root); const N = slides.length;
   const chapBtns = $$('[data-go]', root); const segs = $$('.chap-segs i', root);
-  const bar = $('#pinBar'); const cue = $('#cue'); const fx = $('#cubeFx'); const replay = $('#replay');
+  const bar = $('#pinBar'); const cue = $('#cue'); const replay = $('#replay');
   const navH = () => { const h = $('.nav'); return h ? h.offsetHeight : 0; };
   let idx = -1; let ticking = false;
 
@@ -102,33 +102,56 @@ function showcase(calm) {
   const top = () => root.getBoundingClientRect().top + scrollY - navH(); // page Y where the stage starts sticking
   const progress = () => clamp((scrollY - top()) / span(), 0, 1);
 
-  let lastBurst = 0;
-  function cubes() {
-    if (calm || !fx || !fx.animate) return;
-    if (performance.now() - lastBurst < 500) return; // a long smooth scroll passes several chapters: one burst is enough
-    lastBurst = performance.now();
-    const w = fx.clientWidth; const h = fx.clientHeight; const per = innerWidth < 700 ? 5 : 8;
-    for (let side = 0; side < 2; side += 1) {
-      for (let k = 0; k < per; k += 1) {
-        const size = 16 + Math.random() * 22;
-        const y = h * (0.12 + Math.random() * 0.76);
-        const fromX = side ? w + 40 : -40 - size;
-        const toX = w / 2 + (Math.random() - 0.5) * w * 0.16 - size / 2;
-        const toY = h * 0.5 + (Math.random() - 0.5) * h * 0.2;
-        const el = document.createElement('div');
-        el.className = 'mc'; el.style.setProperty('--s', size.toFixed(0) + 'px'); el.style.setProperty('--d', (3 + Math.random() * 3).toFixed(1) + 's');
-        el.innerHTML = '<span class="mc-in"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-        fx.appendChild(el);
-        const delay = k * 55 + Math.random() * 120; const dur = 950 + Math.random() * 350;
-        const a = el.animate([
-          { transform: 'translate3d(' + fromX + 'px,' + y + 'px,0) scale(.6)', opacity: 0 },
-          { opacity: 1, offset: 0.2 },
-          { transform: 'translate3d(' + toX + 'px,' + toY + 'px,0) scale(1.1)', opacity: 1, offset: 0.82 },
-          { transform: 'translate3d(' + toX + 'px,' + toY + 'px,0) scale(.1)', opacity: 0 },
-        ], { duration: dur, delay, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both' });
-        a.onfinish = () => el.remove();
+  /* Puzzle assembly: the incoming chapter is cut into a grid of tiles that fly in from every direction
+     (3D, scattered) and lock together into the full view. Tiles are live clones of the chapter, so the real content assembles. */
+  let layer = null; let anims = []; let timer = 0; let snapRaf = 0;
+  function stopPuzzle() {
+    clearTimeout(timer);
+    anims.forEach((x) => x.cancel()); anims = [];
+    if (layer) { layer.remove(); layer = null; }
+  }
+  function settle() {
+    stopPuzzle();
+    root.classList.add('snap'); root.classList.remove('assembling'); // show the real chapter with no transition
+    cancelAnimationFrame(snapRaf);
+    snapRaf = requestAnimationFrame(() => { snapRaf = requestAnimationFrame(() => root.classList.remove('snap')); });
+  }
+  function assemble(n) {
+    stopPuzzle();
+    const src = slides[n];
+    const W = src.offsetWidth; const H = src.offsetHeight;
+    if (!W || !H) { settle(); return; }
+    const cols = innerWidth < 700 ? 4 : innerWidth < 1100 ? 6 : 8; const rows = innerWidth < 700 ? 5 : 4;
+    const tw = W / cols; const th = H / rows;
+    layer = document.createElement('div'); layer.className = 'puzzle'; layer.setAttribute('aria-hidden', 'true');
+    pin.appendChild(layer);
+    let left = cols * rows;
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const tile = document.createElement('div');
+        tile.className = 'pz-tile';
+        tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
+        const clone = src.cloneNode(true);
+        clone.removeAttribute('inert'); clone.classList.add('pz-clone');
+        clone.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+        clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
+        tile.appendChild(clone); layer.appendChild(tile);
+        const cx = (c + 0.5) / cols - 0.5; const cy = (r + 0.5) / rows - 0.5; const dist = Math.hypot(cx, cy);
+        const rnd = (k) => (Math.random() - 0.5) * k;
+        const from = 'translate3d(' + (cx * W * (1.3 + Math.random()) + rnd(W * 0.4)).toFixed(0) + 'px,' + (cy * H * (1.3 + Math.random()) + rnd(H * 0.4)).toFixed(0) + 'px,' + (-500 - Math.random() * 900).toFixed(0) + 'px) rotateX(' + rnd(160).toFixed(0) + 'deg) rotateY(' + rnd(160).toFixed(0) + 'deg) rotateZ(' + rnd(50).toFixed(0) + 'deg) scale(.4)';
+        const delay = Math.random() * 380 + dist * 260; const dur = 850 + Math.random() * 300;
+        tile.style.setProperty('--pd', delay.toFixed(0) + 'ms');
+        const an = tile.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], { duration: dur, delay, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'both' });
+        an.onfinish = () => { left -= 1; if (left === 0) settle(); };
+        anims.push(an);
       }
     }
+  }
+  function queueAssemble(n) {
+    if (calm || !pin.animate) return;
+    root.classList.add('assembling'); // hide the real chapter until the tiles have locked together
+    clearTimeout(timer);
+    timer = setTimeout(() => assemble(n), 120); // a fast scroll across several chapters only builds the last one
   }
 
   function setActive(n, burst) {
@@ -144,7 +167,7 @@ function showcase(calm) {
     segs.forEach((g, i) => g.classList.toggle('on', i <= n));
     if (cue) cue.classList.toggle('gone', n !== 0);
     if (changed) window.dispatchEvent(new CustomEvent('showcase:slide', { detail: n }));
-    if (burst || changed) cubes();
+    if (burst || changed) queueAssemble(n);
   }
 
   function update() {
@@ -169,7 +192,7 @@ function showcase(calm) {
 
   setActive(Math.min(N - 1, Math.floor(progress() * N)), false);
   if (idx === 0) {
-    const intro = () => requestAnimationFrame(() => cubes());
+    const intro = () => setTimeout(() => queueAssemble(0), 250);
     if (document.documentElement.classList.contains('app-ready')) intro(); else window.addEventListener('app:ready', intro, { once: true });
   }
   update();
