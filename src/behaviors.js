@@ -45,14 +45,14 @@ function depth(calm) {
  * Content stays hidden until then; without this script, or with reduced motion, nothing is hidden.
  */
 function sectionPuzzles(calm) {
-  if (calm || !('IntersectionObserver' in window) || !document.body.animate) return;
   const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
+  if (calm || !('IntersectionObserver' in window) || !document.body.animate) { targets.forEach((el) => el.classList.add('pz-done')); return; }
   if (!targets.length) return;
 
   function play(el) {
     const band = el.parentElement;
     const W = el.offsetWidth; const H = el.offsetHeight;
-    if (!W || !H) { el.classList.remove('pz-wait'); return; }
+    if (!W || !H) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); return; }
     const cols = innerWidth < 700 ? 3 : innerWidth < 1100 ? 4 : 6;
     const rows = Math.min(10, Math.max(2, Math.ceil(H / (innerWidth < 700 ? 170 : 190))));
     const tw = W / cols; const th = H / rows;
@@ -64,14 +64,14 @@ function sectionPuzzles(calm) {
     band.appendChild(layer);
     const hs = Math.min(H, innerHeight * 1.1);
     let left = cols * rows; const anims = [];
-    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); el.classList.remove('pz-wait'); };
+    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); el.classList.remove('pz-wait'); el.classList.add('pz-done'); };
     for (let r = 0; r < rows; r += 1) {
       for (let c = 0; c < cols; c += 1) {
         const tile = document.createElement('div');
         tile.className = 'pz-tile';
         tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
         const clone = el.cloneNode(true);
-        clone.classList.remove('pz-wait'); clone.classList.add('pz-wclone');
+        clone.classList.remove('pz-wait', 'pz-done'); clone.classList.add('pz-wclone');
         clone.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
         clone.querySelectorAll('[style]').forEach((e) => { if (e.style.opacity === '0') e.style.opacity = '1'; if (/translate/.test(e.style.transform || '')) e.style.transform = 'none'; });
         clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
@@ -100,7 +100,7 @@ function sectionPuzzles(calm) {
   }), { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
   targets.forEach((el) => io.observe(el));
   // safety net: if the page was reloaded far down, anything already above the fold must not stay hidden
-  setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) el.classList.remove('pz-wait'); }), 1200);
+  setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); } }), 1200);
 }
 
 /* Active link in the top bar and the mobile dock, plus the timeline fill line. */
