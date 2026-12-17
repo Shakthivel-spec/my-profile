@@ -6,20 +6,61 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 export function initBehaviors() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   reveal(calm);
-  navigation();
+  const fx = depth(calm);
+  navigation(fx);
   showcase(calm);
+}
+
+/* Which blocks get which 3D entrance, with a stagger between siblings. */
+const ENTRANCES = [
+  ['.sec-grid > div:first-child', 'flipL'], ['.profile p', 'tilt'], ['.pull', 'flipR'], ['.meta-row', 'tilt'],
+  ['.col', 'tilt'], ['.work-list .w-row', 'alt'], ['.clients', 'tilt'], ['.cl', 'pop'], ['#githubRoot', 'tilt'],
+  ['.tl-item', 'flipL'], ['.cred', 'tilt'], ['.step', 'pop'], ['.contact-copy', 'flipL'], ['#contactForm', 'flipR'],
+];
+function upgradeEntrances() {
+  ENTRANCES.forEach(([sel, kind]) => {
+    $$(sel).forEach((el, i) => {
+      if (el.closest('.showcase')) return;
+      el.setAttribute('data-anim', kind === 'alt' ? (i % 2 ? 'flipR' : 'flipL') : kind);
+      const same = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(sel.split(' ').pop())) : [];
+      el.style.setProperty('--d', Math.min(same.indexOf(el), 5) * 90 + 'ms');
+    });
+  });
 }
 
 /* One-shot reveal. */
 function reveal(calm) {
+  if (!calm) upgradeEntrances();
   const els = $$('[data-anim]');
   if (calm || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach((el) => io.observe(el));
 }
 
+/* Scroll-linked depth: each section tilts up out of the page as it enters, and a wireframe cube turns with the scroll. */
+function depth(calm) {
+  if (calm) return { update() {} };
+  const tilts = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
+  tilts.forEach((el) => el.classList.add('depth'));
+  const decos = [];
+  $$('.band').forEach((band) => {
+    if (band.closest('.showcase')) return;
+    const d = document.createElement('div');
+    d.className = 'deco'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<span class="mc-in"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    band.appendChild(d); decos.push([band, d]);
+  });
+  return {
+    update() {
+      const h = innerHeight;
+      tilts.forEach((el) => { const r = el.getBoundingClientRect(); el.style.setProperty('--t', clamp((h * 0.98 - r.top) / (h * 0.5), 0, 1).toFixed(3)); });
+      decos.forEach(([band, d]) => { const r = band.getBoundingClientRect(); if (r.bottom > -50 && r.top < h + 50) d.style.setProperty('--r', ((h - r.top) * 0.22).toFixed(1)); });
+    },
+  };
+}
+
 /* Active link in the top bar and the mobile dock, plus the timeline fill line. */
-function navigation() {
+function navigation(fx) {
   const links = $$('#links a'); const dockLinks = $$('#dock a'); const sections = $$('[data-sec]');
   const tl = $('#tl');
   let ticking = false; let activeId = '';
@@ -33,6 +74,7 @@ function navigation() {
       links.forEach((a) => { const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       dockLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
     }
+    fx.update();
     if (tl) { const r = tl.getBoundingClientRect(); tl.style.setProperty('--fill', (clamp((innerHeight * 0.62 - r.top) / r.height, 0, 1) * 100).toFixed(1) + '%'); }
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
