@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=12">
+<link rel="stylesheet" href="assets/css/styles.css?v=13">
 <script type="importmap">
 { "imports": {
   "react": "./vendor/react.js",
@@ -24,7 +24,7 @@
   "lottie": "./vendor/lottie.js"
 } }
 </script>
-<link rel="modulepreload" href="src/main.js?v=11">
+<link rel="modulepreload" href="src/main.js?v=12">
 <script>
   // The page is complete HTML without scripts. This only guards the app: if the module app cannot start, nothing may stay hidden.
   (function () {
@@ -230,49 +230,19 @@
       <div class="wrap sec-grid">
         <div data-anim="up"><div class="sec-label">03 / Work</div><h2 class="sec-title">Selected Work</h2><p class="sec-note">Systems delivered at In22 Labs.</p></div>
         <div>
-          <div class="work-list">
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Node.js</i><i>React.js</i><i>React Native</i><i>REST APIs</i></div>
-              <div class="w-main"><span class="w-no">01 / <span>Web + Android</span></span><h3>Team22 HRMS</h3><p>HR platform with a React web app and a React Native Android app.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Node.js, React.js, React Native, REST APIs</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"hrms","name":"Team22 HRMS"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>MySQL</i><i>Queues</i><i>Supervisor</i></div>
-              <div class="w-main"><span class="w-no">02 / <span>E-governance</span></span><h3>NHM Finance</h3><p>Fund-flow system with multi-stage approvals and Tally integration.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Laravel, MySQL, Queues, Supervisor</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nhm-finance","name":"NHM Finance"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>Sanctum</i><i>FCM</i><i>PHPUnit</i></div>
-              <div class="w-main"><span class="w-no">03 / <span>E-governance</span></span><h3>NHM-HMIS</h3><p>Inspection workflows, mobile APIs and push notifications.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Laravel, Sanctum, FCM, PHPUnit</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nhm-hmis","name":"NHM-HMIS"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>FastAPI</i><i>Qdrant</i><i>Docker</i></div>
-              <div class="w-main"><span class="w-no">04 / <span>AI</span></span><h3>TN-FD Knowledge Intelligence</h3><p>RAG chat and natural-language-to-SQL over structured data.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Laravel, FastAPI, Qdrant, Docker</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"tn-fd","name":"TN-FD Knowledge Intelligence"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>FastAPI</i><i>Claude API</i></div>
-              <div class="w-main"><span class="w-no">05 / <span>AI</span></span><h3>Tender Intelligence</h3><p>AI analysis and search over scraped tenders.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Laravel, FastAPI, Claude API</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"tender","name":"Tender Intelligence"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>Laravel</i><i>PHP</i><i>MySQL</i></div>
-              <div class="w-main"><span class="w-no">06 / <span>E-governance</span></span><h3>NHM-TN PMIS</h3><p>Program management workflows, reports and dashboards.</p></div>
-              <div class="w-stack"><small>STACK</small><span>Laravel, PHP, MySQL</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"pmis","name":"NHM-TN PMIS"}'></span>
-            </article>
-            <article class="w-row" data-anim="up">
-              <div class="w-thumb" aria-hidden="true"><i>CodeIgniter 4</i><i>PHP</i><i>MySQL</i></div>
-              <div class="w-main"><span class="w-no">07 / <span>E-governance</span></span><h3>NHM Nippon</h3><p>Admin modules and mobile API changes from a security audit.</p></div>
-              <div class="w-stack"><small>STACK</small><span>CodeIgniter 4, PHP, MySQL</span></div>
-              <span data-react="ProjectButton" data-props='{"id":"nippon","name":"NHM Nippon"}'></span>
-            </article>
+          <div class="library">
+            <div class="case" id="shelf">
+              <div class="shelf-row"><button type="button" class="bk" data-id="hrms" data-no="01 / Web + Android" data-title="Team22 HRMS" data-desc="HR platform with a React web app and a React Native Android app." data-stack="Node.js, React.js, React Native, REST APIs" aria-haspopup="dialog" aria-label="Team22 HRMS, Web + Android. Open project details" style="--i:0;--w:104;--h:250;--bg:#121214;--fg:#f1eee7;--band:#c6e33a;--tf:1.05"><span class="bk-in"><span class="bk-sp"><b class="bk-no">01</b><span class="bk-t">Team22 HRMS</span><span class="bk-tag">Web + Android</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button><button type="button" class="bk" data-id="nhm-finance" data-no="02 / E-governance" data-title="NHM Finance" data-desc="Fund-flow system with multi-stage approvals and Tally integration." data-stack="Laravel, MySQL, Queues, Supervisor" aria-haspopup="dialog" aria-label="NHM Finance, E-governance. Open project details" style="--i:1;--w:118;--h:285;--bg:#c6e33a;--fg:#0b0b0c;--band:#0b0b0c;--tf:1.1"><span class="bk-in"><span class="bk-sp"><b class="bk-no">02</b><span class="bk-t">NHM Finance</span><span class="bk-tag">E-governance</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button><button type="button" class="bk" data-id="nhm-hmis" data-no="03 / E-governance" data-title="NHM-HMIS" data-desc="Inspection workflows, mobile APIs and push notifications." data-stack="Laravel, Sanctum, FCM, PHPUnit" aria-haspopup="dialog" aria-label="NHM-HMIS, E-governance. Open project details" style="--i:2;--w:96;--h:240;--bg:#36363c;--fg:#f1eee7;--band:#c6e33a;--tf:1.05"><span class="bk-in"><span class="bk-sp"><b class="bk-no">03</b><span class="bk-t">NHM-HMIS</span><span class="bk-tag">E-governance</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button><button type="button" class="bk" data-id="tn-fd" data-no="04 / AI" data-title="TN-FD Knowledge Intelligence" data-desc="RAG chat and natural-language-to-SQL over structured data." data-stack="Laravel, FastAPI, Qdrant, Docker" aria-haspopup="dialog" aria-label="TN-FD Knowledge Intelligence, AI. Open project details" style="--i:3;--w:124;--h:335;--bg:#ddd7c5;--fg:#0b0b0c;--band:#0b0b0c;--tf:0.88"><span class="bk-in"><span class="bk-sp"><b class="bk-no">04</b><span class="bk-t">TN-FD Knowledge Intelligence</span><span class="bk-tag">AI</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button></div>
+              <div class="shelf-row"><button type="button" class="bk" data-id="tender" data-no="05 / AI" data-title="Tender Intelligence" data-desc="AI analysis and search over scraped tenders." data-stack="Laravel, FastAPI, Claude API" aria-haspopup="dialog" aria-label="Tender Intelligence, AI. Open project details" style="--i:4;--w:108;--h:300;--bg:#242a0d;--fg:#c6e33a;--band:#c6e33a;--tf:1.0"><span class="bk-in"><span class="bk-sp"><b class="bk-no">05</b><span class="bk-t">Tender Intelligence</span><span class="bk-tag">AI</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button><button type="button" class="bk" data-id="pmis" data-no="06 / E-governance" data-title="NHM-TN PMIS" data-desc="Program management workflows, reports and dashboards." data-stack="Laravel, PHP, MySQL" aria-haspopup="dialog" aria-label="NHM-TN PMIS, E-governance. Open project details" style="--i:5;--w:100;--h:262;--bg:#f3efe2;--fg:#0b0b0c;--band:#c6e33a;--tf:1.05"><span class="bk-in"><span class="bk-sp"><b class="bk-no">06</b><span class="bk-t">NHM-TN PMIS</span><span class="bk-tag">E-governance</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button><button type="button" class="bk" data-id="nippon" data-no="07 / E-governance" data-title="NHM Nippon" data-desc="Admin modules and mobile API changes from a security audit." data-stack="CodeIgniter 4, PHP, MySQL" aria-haspopup="dialog" aria-label="NHM Nippon, E-governance. Open project details" style="--i:6;--w:100;--h:272;--bg:#5c6e12;--fg:#f6f3ea;--band:#c6e33a;--tf:1.05"><span class="bk-in"><span class="bk-sp"><b class="bk-no">07</b><span class="bk-t">NHM Nippon</span><span class="bk-tag">E-governance</span></span><span class="bk-top" aria-hidden="true"></span><span class="bk-side" aria-hidden="true"></span></span></button></div>
+            </div>
+            <aside class="bk-info" id="bkInfo" aria-live="polite">
+              <small class="bi-hint">Pick a book from the shelf</small>
+              <span class="bi-no">01 / Web + Android</span>
+              <h3 class="bi-t">Team22 HRMS</h3>
+              <p class="bi-d">HR platform with a React web app and a React Native Android app.</p>
+              <div class="bi-s"><small>STACK</small><span>Node.js, React.js, React Native, REST APIs</span></div>
+              <button type="button" class="btn btn-primary btn-sm" id="bkOpen" aria-haspopup="dialog">View details</button>
+            </aside>
           </div>
 
           <div class="clients" data-anim="up">
@@ -392,7 +362,7 @@
   </footer>
   <span data-react="ScrollTop"></span>
 
-  <script type="module" src="src/main.js?v=11"></script>
+  <script type="module" src="src/main.js?v=12"></script>
   <noscript><style>html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

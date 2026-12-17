@@ -1,4 +1,5 @@
 // Plain-DOM behaviours for the static page: reveal on scroll, navigation state, timeline fill, scroll-driven chapter showcase.
+import { openModal } from './lib/store.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -7,6 +8,7 @@ export function initBehaviors() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   reveal(calm);
   sectionPuzzles(calm);
+  bookshelf();
   navigation();
   showcase(calm);
 }
@@ -25,7 +27,7 @@ function reveal(calm) {
  * anything that is still loading (GitHub repositories, form, rings) keeps rendering live.
  * Without this script, or with reduced motion, nothing is hidden.
  */
-const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .dk-g h3, .pc, .rg, .w-row, .clients > h3, .cl, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
+const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .dk-g h3, .pc, .rg, .bk, .bk-info, .clients > h3, .cl, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
 
 function sectionPuzzles(calm) {
   const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
@@ -64,6 +66,25 @@ function sectionPuzzles(calm) {
   targets.forEach((el) => io.observe(el));
   // safety net: sections already scrolled past (page reloaded far down) must never stay hidden
   setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); } }), 1200);
+}
+
+/* Bookcase in the Work section: hovering or focusing a book pulls it out and fills the side card; clicking opens the project popup. */
+function bookshelf() {
+  const books = $$('#shelf .bk'); const info = $('#bkInfo'); const open = $('#bkOpen');
+  if (!books.length || !info) return;
+  const set = (sel, v) => { const n = $(sel, info); if (n) n.textContent = v; };
+  let cur = books[0]; cur.classList.add('is-cur');
+  const show = (b) => {
+    if (b === cur) return;
+    cur.classList.remove('is-cur'); cur = b; b.classList.add('is-cur');
+    set('.bi-no', b.dataset.no); set('.bi-t', b.dataset.title); set('.bi-d', b.dataset.desc); set('.bi-s span', b.dataset.stack);
+  };
+  books.forEach((b) => {
+    b.addEventListener('mouseenter', () => show(b));
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', () => { show(b); openModal({ kind: 'project', id: b.dataset.id }); });
+  });
+  if (open) open.addEventListener('click', () => openModal({ kind: 'project', id: cur.dataset.id }));
 }
 
 /* Active link in the top bar and the mobile dock, plus the timeline fill line. */
