@@ -7,41 +7,22 @@ export function initBehaviors() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   reveal(calm);
   const fx = depth(calm);
+  sectionPuzzles(calm);
   navigation(fx);
   showcase(calm);
 }
 
-/* Which blocks get which 3D entrance, with a stagger between siblings. */
-const ENTRANCES = [
-  ['.sec-grid > div:first-child', 'flipL'], ['.profile p', 'tilt'], ['.pull', 'flipR'], ['.meta-row', 'tilt'],
-  ['.col', 'tilt'], ['.work-list .w-row', 'alt'], ['.clients', 'tilt'], ['.cl', 'pop'], ['#githubRoot', 'tilt'],
-  ['.tl-item', 'flipL'], ['.cred', 'tilt'], ['.step', 'pop'], ['.contact-copy', 'flipL'], ['#contactForm', 'flipR'],
-];
-function upgradeEntrances() {
-  ENTRANCES.forEach(([sel, kind]) => {
-    $$(sel).forEach((el, i) => {
-      if (el.closest('.showcase')) return;
-      el.setAttribute('data-anim', kind === 'alt' ? (i % 2 ? 'flipR' : 'flipL') : kind);
-      const same = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(sel.split(' ').pop())) : [];
-      el.style.setProperty('--d', Math.min(same.indexOf(el), 5) * 90 + 'ms');
-    });
-  });
-}
-
 /* One-shot reveal. */
 function reveal(calm) {
-  if (!calm) upgradeEntrances();
   const els = $$('[data-anim]');
   if (calm || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach((el) => io.observe(el));
 }
 
-/* Scroll-linked depth: each section tilts up out of the page as it enters, and a wireframe cube turns with the scroll. */
+/* Scroll-linked depth: a wireframe cube in each section corner turns with the scroll. */
 function depth(calm) {
   if (calm) return { update() {} };
-  const tilts = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
-  tilts.forEach((el) => el.classList.add('depth'));
   const decos = [];
   $$('.band').forEach((band) => {
     if (band.closest('.showcase')) return;
@@ -53,10 +34,73 @@ function depth(calm) {
   return {
     update() {
       const h = innerHeight;
-      tilts.forEach((el) => { const r = el.getBoundingClientRect(); el.style.setProperty('--t', clamp((h * 0.98 - r.top) / (h * 0.5), 0, 1).toFixed(3)); });
       decos.forEach(([band, d]) => { const r = band.getBoundingClientRect(); if (r.bottom > -50 && r.top < h + 50) d.style.setProperty('--r', ((h - r.top) * 0.22).toFixed(1)); });
     },
   };
+}
+
+/**
+ * Every section loads as a puzzle: the first time it scrolls into view its content is cut into a grid of tiles
+ * (live clones of the real content) that fly in from every direction in 3D and lock together.
+ * Content stays hidden until then; without this script, or with reduced motion, nothing is hidden.
+ */
+function sectionPuzzles(calm) {
+  if (calm || !('IntersectionObserver' in window) || !document.body.animate) return;
+  const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
+  if (!targets.length) return;
+
+  function play(el) {
+    const band = el.parentElement;
+    const W = el.offsetWidth; const H = el.offsetHeight;
+    if (!W || !H) { el.classList.remove('pz-wait'); return; }
+    const cols = innerWidth < 700 ? 3 : innerWidth < 1100 ? 4 : 6;
+    const rows = Math.min(10, Math.max(2, Math.ceil(H / (innerWidth < 700 ? 170 : 190))));
+    const tw = W / cols; const th = H / rows;
+    const layer = document.createElement('div');
+    layer.className = 'pz-sec'; layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'left:' + el.offsetLeft + 'px;top:' + el.offsetTop + 'px;width:' + W + 'px;height:' + H + 'px';
+    const top = el.getBoundingClientRect().top;
+    layer.style.perspectiveOrigin = '50% ' + clamp(innerHeight / 2 - top, 0, H).toFixed(0) + 'px';
+    band.appendChild(layer);
+    const hs = Math.min(H, innerHeight * 1.1);
+    let left = cols * rows; const anims = [];
+    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); el.classList.remove('pz-wait'); };
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const tile = document.createElement('div');
+        tile.className = 'pz-tile';
+        tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
+        const clone = el.cloneNode(true);
+        clone.classList.remove('pz-wait'); clone.classList.add('pz-wclone');
+        clone.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+        clone.querySelectorAll('[style]').forEach((e) => { if (e.style.opacity === '0') e.style.opacity = '1'; if (/translate/.test(e.style.transform || '')) e.style.transform = 'none'; });
+        clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
+        tile.appendChild(clone); layer.appendChild(tile);
+        const cx = (c + 0.5) / cols - 0.5; const cy = (r + 0.5) / rows - 0.5;
+        const rnd = (k) => (Math.random() - 0.5) * k;
+        const from = 'translate3d(' + (cx * W * (1.4 + Math.random()) + rnd(W * 0.4)).toFixed(0) + 'px,' + (cy * hs * (1.2 + Math.random()) + rnd(hs * 0.4)).toFixed(0) + 'px,' + (-500 - Math.random() * 900).toFixed(0) + 'px) rotateX(' + rnd(160).toFixed(0) + 'deg) rotateY(' + rnd(160).toFixed(0) + 'deg) rotateZ(' + rnd(50).toFixed(0) + 'deg) scale(.4)';
+        const delay = (r / rows) * 340 + Math.random() * 320; const dur = 850 + Math.random() * 300;
+        tile.style.setProperty('--pd', delay.toFixed(0) + 'ms');
+        const an = tile.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], { duration: dur, delay, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'both' });
+        an.onfinish = () => { left -= 1; if (left === 0) done(); };
+        anims.push(an);
+      }
+    }
+    setTimeout(() => { if (layer.isConnected) done(); }, 3500); // never leave a section hidden
+  }
+
+  targets.forEach((el) => el.classList.add('pz-wait', 'pz-flat'));
+  const timers = new Map();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target;
+    if (e.isIntersecting) {
+      clearTimeout(timers.get(el));
+      timers.set(el, setTimeout(() => { io.unobserve(el); play(el); }, 140)); // skip sections that only flash past during a long scroll
+    } else clearTimeout(timers.get(el));
+  }), { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
+  targets.forEach((el) => io.observe(el));
+  // safety net: if the page was reloaded far down, anything already above the fold must not stay hidden
+  setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) el.classList.remove('pz-wait'); }), 1200);
 }
 
 /* Active link in the top bar and the mobile dock, plus the timeline fill line. */

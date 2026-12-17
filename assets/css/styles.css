@@ -527,3 +527,11 @@ html.js .depth { transform-origin: 50% 0; transform: translateY(calc((1 - var(--
 .cs-on.snap .cs { transition: none !important; }
 @media (max-width: 860px) { .puzzle { inset: 0 0 64px 0; } }
 @media (prefers-reduced-motion: reduce) { .puzzle { display: none; } }
+
+/* ---------- section puzzle ---------- */
+html.js .pz-wait { visibility: hidden; }
+.pz-flat [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
+.pz-sec { position: absolute; z-index: 3; perspective: 1400px; pointer-events: none; }
+.pz-wclone { position: absolute !important; margin: 0 !important; max-width: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+html.no-app .pz-wait { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { html.js .pz-wait { visibility: visible; } .pz-sec { display: none; } }
