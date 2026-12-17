@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=13">
+<link rel="stylesheet" href="assets/css/styles.css?v=14">
 <script type="importmap">
 { "imports": {
   "react": "./vendor/react.js",
@@ -24,18 +24,19 @@
   "lottie": "./vendor/lottie.js"
 } }
 </script>
-<link rel="modulepreload" href="src/main.js?v=12">
+<link rel="modulepreload" href="src/main.js?v=13">
 <script>
-  // The page is complete HTML without scripts. This only guards the app: if the module app cannot start, nothing may stay hidden.
+  // The page is complete HTML without scripts. This only guards the splash: if the module app cannot start, the splash must not linger.
   (function () {
     var d = document.documentElement;
-    d.classList.add('js');
+    d.classList.add('js', 'locked');
     window.__appReady = function () {
       if (d.classList.contains('app-ready')) return;
-      d.classList.add('app-ready');
+      d.classList.add('app-ready'); d.classList.remove('locked');
+      var s = document.getElementById('splash-root'); if (s && !s.hasChildNodes()) s.remove();
       try { window.dispatchEvent(new Event('app:ready')); } catch (e) {}
     };
-    function bail() { if (!window.__appStarted) d.classList.add('no-app'); window.__appReady(); }
+    function bail() { var s = document.getElementById('splash-root'); if (s) s.remove(); if (!window.__appStarted) d.classList.add('no-app'); window.__appReady(); }
     var modules = window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap');
     if (!modules) document.addEventListener('DOMContentLoaded', bail);
     setTimeout(function () { if (!d.classList.contains('app-ready')) bail(); }, 10000);
@@ -45,7 +46,9 @@
 <body>
   <a class="skip" href="#profile">Skip to content</a>
 
-  <div id="overlay-root" data-react="Overlays"></div>
+  <!-- Boot screen: pure CSS, replaced by the React splash as soon as the app starts -->
+  <div id="splash-root" data-react="Splash"><div class="splash" role="status" aria-label="Loading portfolio"><div class="boot-ring"><span>S</span></div></div></div>
+    <div id="overlay-root" data-react="Overlays"></div>
 
   <header class="nav">
     <div class="wrap nav-in">
@@ -82,7 +85,7 @@
           <div class="wrap hero-grid">
             <div class="hero-copy">
               <div class="eyebrow-line">Software Developer &middot; Chennai</div>
-              <h1>Shakthivel</h1>
+              <h1 aria-label="Shakthivel"><span class="wd" aria-hidden="true"><i style="--n:0">S</i><i style="--n:1">h</i><i style="--n:2">a</i><i style="--n:3">k</i><i style="--n:4">t</i><i style="--n:5">h</i><i style="--n:6">i</i><i style="--n:7">v</i><i style="--n:8">e</i><i style="--n:9">l</i></span></h1>
               <p class="tagline">Full-stack software, built from database to deployment.</p>
               <p class="lead">Laravel, Node.js and React for enterprise and government teams.</p>
               <p class="rotor-line">Building <span class="rotor"><span><b>web apps</b><b>mobile apps</b><b>AI platforms</b><b>REST APIs</b></span></span></p>
@@ -362,7 +365,7 @@
   </footer>
   <span data-react="ScrollTop"></span>
 
-  <script type="module" src="src/main.js?v=12"></script>
-  <noscript><style>html.js [data-anim]{opacity:1;transform:none}</style></noscript>
+  <script type="module" src="src/main.js?v=13"></script>
+  <noscript><style>html.js.locked{overflow:auto}#splash-root{display:none}html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>

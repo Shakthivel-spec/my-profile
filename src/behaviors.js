@@ -27,12 +27,47 @@ function reveal(calm) {
  * anything that is still loading (GitHub repositories, form, rings) keeps rendering live.
  * Without this script, or with reduced motion, nothing is hidden.
  */
-const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .dk-g h3, .pc, .rg, .bk, .bk-info, .clients > h3, .cl, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
+const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .rg, .bk-info, .clients > h3, .cl, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
 
 function sectionPuzzles(calm) {
   const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
   if (calm || !('IntersectionObserver' in window) || !document.body.animate) { targets.forEach((el) => el.classList.add('pz-done')); return; }
   if (!targets.length) return;
+
+  /* The skill hands and the bookcase assemble like the chapters: cut into tiles that fly in 3D and lock together. */
+  function tileAssemble(box, onDone) {
+    const W = box.offsetWidth; const H = box.offsetHeight;
+    if (!W || !H) { onDone(); return; }
+    const cols = innerWidth < 700 ? 4 : innerWidth < 1100 ? 6 : 8;
+    const rows = Math.min(6, Math.max(2, Math.round(H / 110)));
+    const tw = W / cols; const th = H / rows;
+    const layer = document.createElement('div');
+    layer.className = 'pz-sec'; layer.setAttribute('aria-hidden', 'true'); layer.inert = true;
+    const base = box.cloneNode(true);
+    base.removeAttribute('id'); base.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+    box.classList.add('pz-hold'); box.appendChild(layer);
+    const anims = []; let left = cols * rows;
+    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); box.classList.remove('pz-hold'); onDone(); };
+    const rnd = (k) => (Math.random() - 0.5) * k;
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const tile = document.createElement('div');
+        tile.className = 'pz-tile';
+        tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
+        const clone = base.cloneNode(true);
+        clone.classList.add('pz-wclone');
+        clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
+        tile.appendChild(clone); layer.appendChild(tile);
+        const cx = (c + 0.5) / cols - 0.5; const cy = (r + 0.5) / rows - 0.5;
+        const from = 'translate3d(' + (cx * W * (1.2 + Math.random()) + rnd(W * 0.4)).toFixed(0) + 'px,' + (cy * H * (1.2 + Math.random()) + rnd(H * 0.5)).toFixed(0) + 'px,' + (-500 - Math.random() * 900).toFixed(0) + 'px) rotateX(' + rnd(160).toFixed(0) + 'deg) rotateY(' + rnd(160).toFixed(0) + 'deg) rotateZ(' + rnd(50).toFixed(0) + 'deg) scale(.4)';
+        const an = tile.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
+          { duration: 800 + Math.random() * 250, delay: (r / rows) * 300 + Math.random() * 260, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'both' });
+        an.onfinish = () => { left -= 1; if (left === 0) done(); };
+        anims.push(an);
+      }
+    }
+    setTimeout(() => { if (layer.isConnected) done(); }, 3200); // never leave it hidden
+  }
 
   function play(el) {
     el.classList.add('pz-flat');
@@ -51,7 +86,10 @@ function sectionPuzzles(calm) {
       c.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'perspective(1200px) translate3d(0,0,0)', opacity: 1 }],
         { duration: 800 + Math.random() * 300, delay: Math.min(i * 45, 800) + Math.random() * 140, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'backwards' });
     });
-    setTimeout(() => el.classList.add('pz-done'), 800);
+    const tiled = $$('.deck, .case', el);
+    if (!tiled.length) { setTimeout(() => el.classList.add('pz-done'), 800); return; }
+    let pending = tiled.length; // cards flip open once the tiles have locked together
+    tiled.forEach((box) => tileAssemble(box, () => { pending -= 1; if (pending === 0) el.classList.add('pz-done'); }));
   }
 
   targets.forEach((el) => el.classList.add('pz-wait', 'pz-flat'));
