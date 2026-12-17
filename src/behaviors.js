@@ -6,9 +6,8 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 export function initBehaviors() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   reveal(calm);
-  const fx = depth(calm);
   sectionPuzzles(calm);
-  navigation(fx);
+  navigation();
   showcase(calm);
 }
 
@@ -20,73 +19,37 @@ function reveal(calm) {
   els.forEach((el) => io.observe(el));
 }
 
-/* Scroll-linked depth: a wireframe cube in each section corner turns with the scroll. */
-function depth(calm) {
-  if (calm) return { update() {} };
-  const decos = [];
-  $$('.band').forEach((band) => {
-    if (band.closest('.showcase')) return;
-    const d = document.createElement('div');
-    d.className = 'deco'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<span class="mc-in"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-    band.appendChild(d); decos.push([band, d]);
-  });
-  return {
-    update() {
-      const h = innerHeight;
-      decos.forEach(([band, d]) => { const r = band.getBoundingClientRect(); if (r.bottom > -50 && r.top < h + 50) d.style.setProperty('--r', ((h - r.top) * 0.22).toFixed(1)); });
-    },
-  };
-}
-
 /**
- * Every section loads as a puzzle: the first time it scrolls into view its content is cut into a grid of tiles
- * (live clones of the real content) that fly in from every direction in 3D and lock together.
- * Content stays hidden until then; without this script, or with reduced motion, nothing is hidden.
+ * Every section loads as live puzzle cards: the real blocks of the section (heading, rows, cards, rings, steps, form...)
+ * fly in from every direction in 3D and lock into place. These are the actual elements, not snapshots, so
+ * anything that is still loading (GitHub repositories, form, rings) keeps rendering live.
+ * Without this script, or with reduced motion, nothing is hidden.
  */
+const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .dk-g h3, .pc, .rg, .w-row, .clients > h3, .cl, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
+
 function sectionPuzzles(calm) {
   const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.showcase'));
   if (calm || !('IntersectionObserver' in window) || !document.body.animate) { targets.forEach((el) => el.classList.add('pz-done')); return; }
   if (!targets.length) return;
 
   function play(el) {
-    const band = el.parentElement;
-    const W = el.offsetWidth; const H = el.offsetHeight;
-    if (!W || !H) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); return; }
-    const cols = innerWidth < 700 ? 3 : innerWidth < 1100 ? 4 : 6;
-    const rows = Math.min(10, Math.max(2, Math.ceil(H / (innerWidth < 700 ? 170 : 190))));
-    const tw = W / cols; const th = H / rows;
-    const layer = document.createElement('div');
-    layer.className = 'pz-sec'; layer.setAttribute('aria-hidden', 'true');
-    layer.style.cssText = 'left:' + el.offsetLeft + 'px;top:' + el.offsetTop + 'px;width:' + W + 'px;height:' + H + 'px';
-    const top = el.getBoundingClientRect().top;
-    layer.style.perspectiveOrigin = '50% ' + clamp(innerHeight / 2 - top, 0, H).toFixed(0) + 'px';
-    band.appendChild(layer);
-    const hs = Math.min(H, innerHeight * 1.1);
-    let left = cols * rows; const anims = [];
-    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); el.classList.remove('pz-wait'); el.classList.add('pz-done'); };
-    for (let r = 0; r < rows; r += 1) {
-      for (let c = 0; c < cols; c += 1) {
-        const tile = document.createElement('div');
-        tile.className = 'pz-tile';
-        tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
-        const clone = el.cloneNode(true);
-        clone.classList.remove('pz-wait', 'pz-done'); clone.classList.add('pz-wclone');
-        clone.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
-        clone.querySelectorAll('[style]').forEach((e) => { if (e.style.opacity === '0') e.style.opacity = '1'; if (/translate/.test(e.style.transform || '')) e.style.transform = 'none'; });
-        clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
-        tile.appendChild(clone); layer.appendChild(tile);
-        const cx = (c + 0.5) / cols - 0.5; const cy = (r + 0.5) / rows - 0.5;
-        const rnd = (k) => (Math.random() - 0.5) * k;
-        const from = 'translate3d(' + (cx * W * (1.4 + Math.random()) + rnd(W * 0.4)).toFixed(0) + 'px,' + (cy * hs * (1.2 + Math.random()) + rnd(hs * 0.4)).toFixed(0) + 'px,' + (-500 - Math.random() * 900).toFixed(0) + 'px) rotateX(' + rnd(160).toFixed(0) + 'deg) rotateY(' + rnd(160).toFixed(0) + 'deg) rotateZ(' + rnd(50).toFixed(0) + 'deg) scale(.4)';
-        const delay = (r / rows) * 340 + Math.random() * 320; const dur = 850 + Math.random() * 300;
-        tile.style.setProperty('--pd', delay.toFixed(0) + 'ms');
-        const an = tile.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], { duration: dur, delay, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'both' });
-        an.onfinish = () => { left -= 1; if (left === 0) done(); };
-        anims.push(an);
-      }
-    }
-    setTimeout(() => { if (layer.isConnected) done(); }, 3500); // never leave a section hidden
+    el.classList.add('pz-flat');
+    const cards = $$(CARD_SEL, el);
+    cards.forEach((c) => c.removeAttribute('data-anim'));
+    el.classList.remove('pz-wait');
+    const er = el.getBoundingClientRect();
+    const ex = er.left + er.width / 2; const ey = innerHeight / 2;
+    const rnd = (k) => (Math.random() - 0.5) * k;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const dx = clamp((r.left + r.width / 2 - ex) * (0.9 + Math.random() * 0.9) + rnd(160), -900, 900);
+      const dy = clamp((r.top + r.height / 2 - ey) * 0.7 + rnd(240), -650, 650);
+      const z = -(500 + Math.random() * 900);
+      const from = 'perspective(1200px) translate3d(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px,' + z.toFixed(0) + 'px) rotateX(' + rnd(150).toFixed(0) + 'deg) rotateY(' + rnd(150).toFixed(0) + 'deg) rotateZ(' + rnd(40).toFixed(0) + 'deg) scale(.5)';
+      c.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'perspective(1200px) translate3d(0,0,0)', opacity: 1 }],
+        { duration: 800 + Math.random() * 300, delay: Math.min(i * 45, 800) + Math.random() * 140, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'backwards' });
+    });
+    setTimeout(() => el.classList.add('pz-done'), 800);
   }
 
   targets.forEach((el) => el.classList.add('pz-wait', 'pz-flat'));
@@ -99,12 +62,13 @@ function sectionPuzzles(calm) {
     } else clearTimeout(timers.get(el));
   }), { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
   targets.forEach((el) => io.observe(el));
-  // safety net: if the page was reloaded far down, anything already above the fold must not stay hidden
+  // safety net: sections already scrolled past (page reloaded far down) must never stay hidden
   setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); } }), 1200);
 }
 
 /* Active link in the top bar and the mobile dock, plus the timeline fill line. */
-function navigation(fx) {
+const SECTION_LINK = { github: 'projects', approach: 'experience' }; // sections that have no link of their own
+function navigation() {
   const links = $$('#links a'); const dockLinks = $$('#dock a'); const sections = $$('[data-sec]');
   const tl = $('#tl');
   let ticking = false; let activeId = '';
@@ -115,10 +79,11 @@ function navigation(fx) {
     sections.forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s.id; });
     if (cur !== activeId) {
       activeId = cur;
-      links.forEach((a) => { const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      dockLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+      const pick = (list) => { const ids = list.map((a) => a.getAttribute('href').slice(1)); return ids.includes(cur) ? cur : (SECTION_LINK[cur] || cur); };
+      const curLink = pick(links); const curDock = pick(dockLinks);
+      links.forEach((a) => { const on = a.getAttribute('href') === '#' + curLink; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      dockLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + curDock));
     }
-    fx.update();
     if (tl) { const r = tl.getBoundingClientRect(); tl.style.setProperty('--fill', (clamp((innerHeight * 0.62 - r.top) / r.height, 0, 1) * 100).toFixed(1) + '%'); }
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
