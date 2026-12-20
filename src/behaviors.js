@@ -143,6 +143,11 @@ function bookshelf() {
 /* Hero: the name drops in like water once the page is ready; the stage on the right changes project by itself. */
 function hero() {
   const h = $('.hero'); if (!h) return;
+  const v = $('.hero-video', h);
+  if (v) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    else { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  }
   const go = () => setTimeout(() => h.classList.add('drop'), 200);
   if (document.documentElement.classList.contains('app-ready')) go(); else window.addEventListener('app:ready', go, { once: true });
 }

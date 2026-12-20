@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shakthivel &bull; Software Developer</title>
 <meta name="description" content="Shakthivel, Software Developer with 5+ years of experience in PHP / Laravel, Node.js, React and React Native. Based in Chennai, India.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4efe4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111113'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='800' font-size='20' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://shakthivel-spec.github.io/my-profile/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b0b0c'/%3E%3Ctext x='50' y='66' font-size='44' font-family='sans-serif' font-weight='bold' fill='%23c6e33a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=15">
+<link rel="stylesheet" href="assets/css/styles.css?v=16">
 <script type="importmap">
 { "imports": {
   "react": "./vendor/react.js",
@@ -24,7 +25,7 @@
   "lottie": "./vendor/lottie.js"
 } }
 </script>
-<link rel="modulepreload" href="src/main.js?v=14">
+<link rel="modulepreload" href="src/main.js?v=15">
 <script>
   // The page is complete HTML without scripts. This only guards the splash: if the module app cannot start, the splash must not linger.
   (function () {
@@ -73,8 +74,10 @@
   </nav>
 
   <main>
-    <!-- HERO: normal page scroll, the stage on the right changes project by itself -->
+    <!-- HERO: normal page scroll, a video plays full-cover behind the text -->
     <section class="band light hero" id="top" data-sec aria-label="Introduction">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="hero.mp4" type="video/mp4"></video>
+      <div class="hero-veil" aria-hidden="true"></div>
       <div class="wrap hero-grid">
             <div class="hero-copy">
               <div class="eyebrow-line">Software Developer &middot; Chennai</div>
@@ -92,10 +95,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Web &middot; Mobile &middot; AI</li>
               </ul>
             </div>
-            <div class="hero-art" id="heroArt" data-react="HeroArt">
-              <div class="stage"><div class="stage-slides"><div class="slide s0"><span class="sl-num">01</span><div class="sl-top"><span>Web + Android</span><span>1 / 5</span></div><div class="sl-bot"><b>Team22 HRMS</b><small>Human Resource Management System</small></div></div></div></div>
-            </div>
-          </div>
+      </div>
     </section>
 
     <!-- 01 PROFILE -->
@@ -263,7 +263,7 @@
   </footer>
   <span data-react="ScrollTop"></span>
 
-  <script type="module" src="src/main.js?v=14"></script>
+  <script type="module" src="src/main.js?v=15"></script>
   <noscript><style>html.js.locked{overflow:auto}#splash-root{display:none}html.js [data-anim]{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
