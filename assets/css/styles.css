@@ -89,6 +89,7 @@ main { overflow-x: clip; }
 .btn-icon { width: 42px; height: 42px; padding: 0; border-radius: 50%; color: var(--fg); border-color: var(--line-2); }
 .btn-icon:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn-sm { padding: .62rem 1rem; font-size: .66rem; }
+[hidden] { display: none !important; }
 .btn[disabled], .btn[aria-disabled="true"] { cursor: not-allowed; opacity: .7; }
 .btn[aria-busy="true"] { cursor: progress; }
 .btn.is-success { background: #10b981; color: #00150d; border-color: transparent; }
@@ -351,19 +352,15 @@ html.js [data-anim].in, html.no-app [data-anim] { opacity: 1; transform: none; }
   .toast-bar { animation: none !important; transform: scaleX(0); }
 }
 
-/* ---------- tiles (cards and books assemble as a puzzle) ---------- */
-.pz-tile { position: absolute; overflow: hidden; opacity: 0; will-change: transform, opacity; }
-.pz-tile::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 1px solid var(--accent); background: rgba(17,17,19,.04); box-shadow: inset 0 0 18px rgba(17,17,19,.12); animation: pzEdge 1.15s ease-out both; animation-delay: var(--pd, 0ms); }
-@keyframes pzEdge { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
-
 /* ---------- section puzzle ---------- */
 .pz-flat [data-anim] { opacity: 1 !important; transform: none !important; transition: none !important; }
 
 /* ---------- skill cards: a fanned hand of playing cards that flip open one by one ---------- */
-.deck { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2rem; }
+.deck { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; container-type: inline-size; }
+.dk-g { flex: none; }
 .dk-g h3 { display: flex; align-items: center; gap: .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .dk-g h3 svg { width: 20px; height: 20px; color: var(--mut); }
-.fan { --cw: 104px; --ch: 142px; --st: 52px; --ang: 4.4deg; display: flex; list-style: none; margin: 0; padding: 2.4rem 0 1.4rem 1.4rem; }
+.fan { --cw: clamp(50px, 8.4cqw, 86px); --ch: calc(var(--cw) * 1.38); --st: calc(var(--cw) * .5); --ang: 4deg; display: flex; list-style: none; margin: 0; padding: 2.2rem 0 1.4rem .9rem; }
 .pc { position: relative; z-index: var(--z); flex: none; width: var(--cw); height: var(--ch); margin-left: calc(var(--st) - var(--cw)); perspective: 800px; transform-origin: 50% 160%;
   rotate: calc(var(--k) * var(--ang)); translate: 0 calc(var(--k) * var(--k) * 2.2px); transition: translate .35s var(--ease), rotate .35s var(--ease); }
 .pc:first-child { margin-left: 0; }
@@ -386,8 +383,7 @@ html.js:not(.no-app) .band .wrap:not(.pz-done) .pc-tick path { stroke-dashoffset
 .pz-done .pc-in { transition-delay: calc(var(--i) * 70ms + 150ms); }
 .pz-done .pc-tick path { transition-delay: calc(var(--i) * 70ms + 800ms); }
 .pz-done .pc:hover { z-index: 40; translate: 0 -24px; rotate: calc(var(--k) * 2deg); }
-@media (max-width: 1400px) { .fan { --cw: 92px; --ch: 126px; --st: 46px; } }
-@media (max-width: 700px) { .deck { grid-template-columns: 1fr; } .fan { --cw: 80px; --ch: 110px; --st: 37px; padding-left: 2.2rem; } }
+@media (max-width: 700px) { .deck { flex-wrap: wrap; row-gap: 1.2rem; } .fan { --cw: 72px; padding-left: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .pc-in, .pc-tick path, .pc { transition: none !important; } .pc-in { transform: none !important; } .pc-tick path { stroke-dashoffset: 0 !important; } }
 
 /* ---------- live section cards ---------- */
@@ -446,12 +442,6 @@ html.js:not(.no-app) .pz-wait :is(.sec-grid > div:first-child, .profile > *, .me
   .bk { flex: 0 0 84px; scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-in { transition: none; } }
-
-/* ---------- cards and books assemble as a tile puzzle ---------- */
-.pz-hold > :not(.pz-sec) { visibility: hidden; }
-.pz-sec { position: absolute; inset: 0; z-index: 6; perspective: 1400px; pointer-events: none; }
-.pz-wclone { position: absolute !important; margin: 0 !important; max-width: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
-.pz-wclone * { pointer-events: none !important; }
 
 /* ---------- name drops in like water ---------- */
 .wd { display: inline-block; white-space: nowrap; }

@@ -29,47 +29,56 @@ function reveal(calm) {
  */
 const CARD_SEL = '.sec-grid > div:first-child, .profile > *, .meta-row > div, .rg, .yr-tabs, .bk-info, .gh-head, .gh-grid > *, .pane > .sec-label, .pane > h2, .tl-item, .cred > div, .step, .contact-copy > .sec-label, .contact-copy > h2, .contact-copy > p, .c-link, #contactForm';
 
+/**
+ * "Paper cards" entrance for a set of cards or books that sit in one row: every item slides in from the left or the right edge of
+ * the screen (alternating), they land on one pile so a single card shows, pause, then the pile opens out into the row.
+ * Returns how long it takes (ms). Works on the real elements through their translate / rotate / opacity, so hover etc. keep working.
+ */
+function dealCards(items) {
+  const n = items.length;
+  if (!n || !items[0].animate) return 0;
+  const SIDE = 620; const GAP = 26; const HOLD = 320; const OPEN = 760; const OSTEP = 48;
+  const rects = items.map((c) => c.getBoundingClientRect());
+  const centre = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+  const [bx, by] = centre(rects[0]);
+  const parse = (v) => { const m = String(v).match(/-?[\d.]+/g) || []; return [parseFloat(m[0] || 0), parseFloat(m[1] || 0)]; };
+  const openBegin = SIDE + (n - 1) * GAP + HOLD;
+  const total = openBegin + (n - 1) * OSTEP + OPEN;
+  items.forEach((c, i) => {
+    const cs = getComputedStyle(c);
+    const [ex, ey] = cs.translate === 'none' ? [0, 0] : parse(cs.translate);
+    const er = cs.rotate === 'none' ? 0 : parseFloat(cs.rotate);
+    const [cx, cy] = centre(rects[i]);
+    const order = n - 1 - i; // the first item arrives last, so it is the single card that shows on top of the pile
+    const left = i % 2 === 0;
+    const offX = left ? -rects[i].width - 60 : innerWidth + rects[i].width + 60;
+    const inStart = order * GAP; const inEnd = inStart + SIDE;
+    const oStart = openBegin + i * OSTEP; const oEnd = oStart + OPEN;
+    const T = (x, y) => (x + ex).toFixed(1) + 'px ' + (y + ey).toFixed(1) + 'px';
+    const pile = ((i * 37) % 9 - 4) * 1.4;
+    const kf = (ms, tr, rot, op, easing) => ({ offset: Math.min(1, ms / total), translate: tr, rotate: rot + 'deg', opacity: op, easing: easing || 'linear' });
+    c.style.zIndex = String(100 + (n - i));
+    const an = c.animate([
+      kf(0, T(offX - cx, by - cy), left ? -16 : 16, 0, 'linear'),
+      kf(inStart, T(offX - cx, by - cy), left ? -16 : 16, 0, 'cubic-bezier(.2,.8,.25,1)'),
+      kf(inEnd, T(bx - cx, by - cy), pile, 1, 'linear'),
+      kf(oStart, T(bx - cx, by - cy), pile, 1, 'cubic-bezier(.25,.9,.3,1.08)'),
+      kf(oEnd, T(0, 0), er, 1, 'linear'),
+      kf(total, T(0, 0), er, 1, 'linear'),
+    ], { duration: total, fill: 'backwards' });
+    an.onfinish = () => { c.style.zIndex = ''; };
+    an.oncancel = () => { c.style.zIndex = ''; };
+  });
+  return total;
+}
+
 function sectionPuzzles(calm) {
   const targets = $$('.band > .wrap, .band > .pane').filter((el) => !el.closest('.hero'));
   if (calm || !('IntersectionObserver' in window) || !document.body.animate) { targets.forEach((el) => el.classList.add('pz-done')); return; }
   if (!targets.length) return;
 
-  /* The skill hands and the bookcase assemble like the chapters: cut into tiles that fly in 3D and lock together. */
-  function tileAssemble(box, onDone) {
-    const W = box.offsetWidth; const H = box.offsetHeight;
-    if (!W || !H) { onDone(); return; }
-    const cols = innerWidth < 700 ? 4 : innerWidth < 1100 ? 6 : 8;
-    const rows = Math.min(6, Math.max(2, Math.round(H / 110)));
-    const tw = W / cols; const th = H / rows;
-    const layer = document.createElement('div');
-    layer.className = 'pz-sec'; layer.setAttribute('aria-hidden', 'true'); layer.inert = true;
-    const base = box.cloneNode(true);
-    base.removeAttribute('id'); base.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
-    box.classList.add('pz-hold'); box.appendChild(layer);
-    const anims = []; let left = cols * rows;
-    const done = () => { anims.forEach((x) => x.cancel()); layer.remove(); box.classList.remove('pz-hold'); onDone(); };
-    const rnd = (k) => (Math.random() - 0.5) * k;
-    for (let r = 0; r < rows; r += 1) {
-      for (let c = 0; c < cols; c += 1) {
-        const tile = document.createElement('div');
-        tile.className = 'pz-tile';
-        tile.style.cssText = 'left:' + c * tw + 'px;top:' + r * th + 'px;width:' + tw + 'px;height:' + th + 'px';
-        const clone = base.cloneNode(true);
-        clone.classList.add('pz-wclone');
-        clone.style.cssText = 'left:' + -c * tw + 'px;top:' + -r * th + 'px;width:' + W + 'px;height:' + H + 'px';
-        tile.appendChild(clone); layer.appendChild(tile);
-        const cx = (c + 0.5) / cols - 0.5; const cy = (r + 0.5) / rows - 0.5;
-        const from = 'translate3d(' + (cx * W * (1.2 + Math.random()) + rnd(W * 0.4)).toFixed(0) + 'px,' + (cy * H * (1.2 + Math.random()) + rnd(H * 0.5)).toFixed(0) + 'px,' + (-500 - Math.random() * 900).toFixed(0) + 'px) rotateX(' + rnd(160).toFixed(0) + 'deg) rotateY(' + rnd(160).toFixed(0) + 'deg) rotateZ(' + rnd(50).toFixed(0) + 'deg) scale(.4)';
-        const an = tile.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
-          { duration: 800 + Math.random() * 250, delay: (r / rows) * 300 + Math.random() * 260, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'both' });
-        an.onfinish = () => { left -= 1; if (left === 0) done(); };
-        anims.push(an);
-      }
-    }
-    setTimeout(() => { if (layer.isConnected) done(); }, 3200); // never leave it hidden
-  }
-
   function play(el) {
+    const run = el._pz = (el._pz || 0) + 1;
     el.classList.add('pz-flat');
     const cards = $$(CARD_SEL, el);
     cards.forEach((c) => c.removeAttribute('data-anim'));
@@ -86,22 +95,34 @@ function sectionPuzzles(calm) {
       c.animate([{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'perspective(1200px) translate3d(0,0,0)', opacity: 1 }],
         { duration: 800 + Math.random() * 300, delay: Math.min(i * 45, 800) + Math.random() * 140, easing: 'cubic-bezier(.17,.84,.3,1)', fill: 'backwards' });
     });
-    const tiled = $$('.deck, .case', el);
-    if (!tiled.length) { setTimeout(() => el.classList.add('pz-done'), 800); return; }
-    let pending = tiled.length; // cards flip open once the tiles have locked together
-    tiled.forEach((box) => tileAssemble(box, () => { pending -= 1; if (pending === 0) el.classList.add('pz-done'); }));
+    // skill cards and books: slide in from both sides onto one pile, then open into a single row
+    let wait = 800;
+    const sets = [];
+    $$('.deck', el).forEach((d) => sets.push($$('.pc', d)));
+    $$('.case', el).forEach((cs) => sets.push($$('.shelf-row:not([hidden]) .bk', cs)));
+    if (sets.length) wait = Math.max(...sets.map((set) => dealCards(set))) + 120;
+    setTimeout(() => { if (el._pz === run) el.classList.add('pz-done'); }, wait);
   }
 
-  targets.forEach((el) => el.classList.add('pz-wait', 'pz-flat'));
+  /* Every time a section scrolls into view it plays again: once it has left the screen completely it is put back to its
+     hidden start state, so scrolling down (or back up) assembles it again. */
+  const state = new Map(); // section -> 'wait' | 'played'
+  const reset = (el) => {
+    el._pz = (el._pz || 0) + 1; // cancels any step still waiting from the previous run
+    el.classList.remove('pz-done'); el.classList.add('pz-wait');
+    state.set(el, 'wait');
+  };
+  targets.forEach((el) => { el.classList.add('pz-wait', 'pz-flat'); state.set(el, 'wait'); });
   const timers = new Map();
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
+  const ioIn = new IntersectionObserver((es) => es.forEach((e) => {
     const el = e.target;
     if (e.isIntersecting) {
       clearTimeout(timers.get(el));
-      timers.set(el, setTimeout(() => { io.unobserve(el); play(el); }, 140)); // skip sections that only flash past during a long scroll
+      timers.set(el, setTimeout(() => { if (state.get(el) === 'wait') { state.set(el, 'played'); play(el); } }, 140)); // skip sections that only flash past during a long scroll
     } else clearTimeout(timers.get(el));
   }), { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
-  targets.forEach((el) => io.observe(el));
+  const ioOut = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && state.get(e.target) === 'played') reset(e.target); }), { threshold: 0 });
+  targets.forEach((el) => { ioIn.observe(el); ioOut.observe(el); });
   // safety net: sections already scrolled past (page reloaded far down) must never stay hidden
   setTimeout(() => targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 && el.classList.contains('pz-wait')) { el.classList.remove('pz-wait'); el.classList.add('pz-done'); } }), 1200);
 }
@@ -121,11 +142,13 @@ function bookshelf() {
     set('.bi-no', b.dataset.no); set('.bi-t', b.dataset.title); set('.bi-d', b.dataset.desc); set('.bi-s span', b.dataset.stack); set('.bi-s small', b.dataset.label);
     if (open) open.hidden = b.dataset.kind === 'client';
   };
-  const activate = (i) => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const activate = (i, animate) => {
     rows.forEach((r, k) => { r.hidden = k !== i; });
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
     if (cur) cur.classList.remove('is-cur');
     cur = null; show($('.bk', rows[i]));
+    if (animate && !calm) dealCards($$('.bk', rows[i]));
   };
   $$('.bk', root).forEach((b) => {
     b.addEventListener('mouseenter', () => show(b));
@@ -133,8 +156,8 @@ function bookshelf() {
     b.addEventListener('click', () => { show(b); if (b.dataset.kind !== 'client') openModal({ kind: 'project', id: b.dataset.id }); });
   });
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => activate(i));
-    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; activate(n); tabs[n].focus(); } });
+    t.addEventListener('click', () => activate(i, true));
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; activate(n, true); tabs[n].focus(); } });
   });
   if (open) open.addEventListener('click', () => { if (cur) openModal({ kind: 'project', id: cur.dataset.id }); });
   activate(0);
@@ -144,7 +167,14 @@ function bookshelf() {
 function hero() {
   const h = $('.hero'); if (!h) return;
   heroVideo($$('.hero-video', h));
-  const go = () => setTimeout(() => h.classList.add('drop'), 200);
+  let ready = false;
+  const go = () => { ready = true; setTimeout(() => h.classList.add('drop'), 200); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (!ready) return;
+      if (e.isIntersecting) h.classList.add('drop'); else h.classList.remove('drop');
+    }), { threshold: 0 }).observe(h);
+  }
   if (document.documentElement.classList.contains('app-ready')) go(); else window.addEventListener('app:ready', go, { once: true });
 }
 
