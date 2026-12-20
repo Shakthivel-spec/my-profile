@@ -7,7 +7,7 @@ export const loadLib = () => (libPromise = libPromise || import('lottie').then((
 const cache = new Map();
 export function loadAnim(name) {
   if (!cache.has(name)) {
-    const url = new URL('../../assets/lottie/' + name + '.json?v=4', import.meta.url); // bump with every regenerated palette so browsers drop the old JSON
+    const url = new URL('../../assets/lottie/' + name + '.json?v=5', import.meta.url); // bump with every regenerated palette so browsers drop the old JSON
     cache.set(name, fetch(url).then((r) => { if (!r.ok) throw new Error('Lottie ' + name + ' ' + r.status); return r.json(); }));
   }
   return cache.get(name).catch((err) => { cache.delete(name); throw err; });

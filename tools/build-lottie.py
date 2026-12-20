@@ -16,7 +16,7 @@ def rgb(h, a=1):
     return [round(int(h[i:i + 2], 16) / 255, 3) for i in (0, 2, 4)] + [a]
 
 
-VIOLET, LILAC, PALE, INK, PANEL = '#c6e33a', '#e8e6df', '#ffffff', '#0f0f10', '#1a1a1c'  # names kept from the first palette: VIOLET is now the lime accent
+VIOLET, LILAC, PALE, INK, PANEL = '#d4d4d8', '#e8e6df', '#ffffff', '#0f0f10', '#1a1a1c'  # names kept from the first palette: VIOLET is now the lime accent
 EMERALD, EM_LIGHT = '#34d399', '#a7f3d0'
 ROSE, ROSE_LIGHT = '#fb7185', '#fecdd3'
 
@@ -222,12 +222,12 @@ def error():
 # --------------------------------------------------------------------------- loading spinner (120x120, 60 frames loop)
 def loading():
     OP = 60
-    arc = layer(1, 'arc', [grp([ellipse(80), stroke(LILAC, 7),
+    arc = layer(1, 'arc', [grp([ellipse(80), stroke('#1a1a1c', 7),
                                 trim([(0, 0, 'hold'), (30, 0, 'io'), (60, 100, 'lin')], [(0, 0, 'io'), (30, 100, 'lin'), (60, 100, 'lin')], [(0, 0, 'lin'), (60, 360, 'lin')])])], OP, p=(60, 60))
-    inner = layer(2, 'inner', [grp([ellipse(48), stroke(PALE, 4, 85), trim(0, 28)])], OP, p=(60, 60), r=[(0, 0, 'lin'), (60, -360, 'lin')])
-    dot = layer(3, 'dot', [grp([ellipse(14), fill(VIOLET)])], OP, p=(60, 60),
+    inner = layer(2, 'inner', [grp([ellipse(48), stroke('#77787e', 4, 85), trim(0, 28)])], OP, p=(60, 60), r=[(0, 0, 'lin'), (60, -360, 'lin')])
+    dot = layer(3, 'dot', [grp([ellipse(14), fill('#1a1a1c')])], OP, p=(60, 60),
                 s=[(0, [70, 70], 'io'), (30, [105, 105], 'io'), (60, [70, 70], 'io')])
-    track = layer(4, 'track', [grp([ellipse(80), stroke(VIOLET, 7, 16)])], OP, p=(60, 60))
+    track = layer(4, 'track', [grp([ellipse(80), stroke('#1a1a1c', 7, 12)])], OP, p=(60, 60))
     return comp('loading', 120, 120, OP, [dot, inner, arc, track])
 
 

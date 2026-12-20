@@ -51,7 +51,7 @@ function SLogo({ progress, reduce }) {
       <circle cx="60" cy="60" r="58" style=${{ stroke: 'var(--accent)' }} strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="34 330" strokeLinecap="round" />
     </svg>
     <svg viewBox="0 0 120 120" fill="none" className="ring-prog" aria-hidden="true">
-      <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.14)" strokeWidth="4" />
+      <circle cx="60" cy="60" r="52" stroke="rgba(17,17,19,.12)" strokeWidth="4" />
       <${motion.circle} cx="60" cy="60" r="52" strokeWidth="4" strokeLinecap="butt" style=${{ pathLength: arc, stroke: 'var(--accent)' }} />
     </svg>
     <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" style=${{ width: '56%', height: '56%', position: 'relative' }}>

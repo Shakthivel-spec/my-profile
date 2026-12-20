@@ -16,20 +16,14 @@ export function HeroArt() {
   const [dir, setDir] = useState(1);
   const [hold, setHold] = useState(false); // hover / focus
   const [visible, setVisible] = useState(true);
-  const [onSlide, setOnSlide] = useState(true); // the showcase reports which chapter is showing
   const root = useRef(null);
-  const running = !reduce && !hold && visible && onSlide;
+  const running = !reduce && !hold && visible;
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || !root.current) return undefined;
     const io = new IntersectionObserver((es) => setVisible(es[0].isIntersecting), { threshold: 0.2 });
     io.observe(root.current);
     return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const f = (e) => setOnSlide(e.detail === 0);
-    window.addEventListener('showcase:slide', f);
-    return () => window.removeEventListener('showcase:slide', f);
   }, []);
   useEffect(() => {
     if (!running) return undefined;
