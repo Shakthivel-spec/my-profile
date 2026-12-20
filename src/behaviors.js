@@ -143,11 +143,7 @@ function bookshelf() {
 /* Hero: the name drops in like water once the page is ready; the stage on the right changes project by itself. */
 function hero() {
   const h = $('.hero'); if (!h) return;
-  const v = $('.hero-video', h);
-  if (v) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
-    else { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-  }
+  heroVideo($$('.hero-video', h));
   const go = () => setTimeout(() => h.classList.add('drop'), 200);
   if (document.documentElement.classList.contains('app-ready')) go(); else window.addEventListener('app:ready', go, { once: true });
 }
@@ -176,4 +172,37 @@ function navigation() {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { activeId = ''; onScroll(); });
   update();
+}
+
+/* The cover clip shows a name badge in its first seconds, so only the part after it (START..end) is played, with two stacked
+   videos cross-fading into each other to make a seamless loop. Reduced motion shows a still frame. */
+function heroVideo(vs) {
+  if (vs.length < 2) return;
+  const START = 5; const FADE = 0.8;
+  const [a, b] = vs;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  let cur = a; let other = b; let switching = false;
+  const seek = (v) => { try { v.currentTime = START; } catch (e) { /* not ready yet */ } };
+  const begin = () => {
+    seek(cur);
+    if (b.readyState >= 1) seek(b); else b.addEventListener('loadedmetadata', () => seek(b), { once: true });
+    if (calm) return;
+    play(cur);
+    const tick = () => {
+      const d = cur.duration;
+      if (!switching && d && cur.currentTime >= d - FADE) {
+        switching = true;
+        const out = cur; const inc = other;
+        if (Math.abs(inc.currentTime - START) > 0.3) seek(inc);
+        play(inc);
+        inc.style.zIndex = 2; out.style.zIndex = 1;
+        inc.style.opacity = 1;
+        setTimeout(() => { out.pause(); seek(out); out.style.opacity = 0; cur = inc; other = out; switching = false; }, FADE * 1000);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (a.readyState >= 1) begin(); else a.addEventListener('loadedmetadata', begin, { once: true });
 }

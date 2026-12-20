@@ -131,9 +131,11 @@ main { overflow-x: clip; }
 /* ---------- hero: full-cover video, copy on a soft beige veil ---------- */
 :root { --nav-h: 65px; }
 .hero { position: relative; display: flex; align-items: center; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding: 3rem 0; overflow: hidden; border-top: 0; background: #e9e2d0; }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(244,239,228,.95) 0%, rgba(244,239,228,.82) 38%, rgba(244,239,228,.3) 72%, rgba(244,239,228,.12) 100%); }
-.hero > .wrap { position: relative; z-index: 1; }
+/* the clip is zoomed on its right side so the character at the left of the frame stays out of view */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.57); transform-origin: 100% 46%; transition: opacity .7s linear; }
+@media (max-width: 900px) { .hero-video { transform: none; object-position: 86% center; } }
+.hero-veil { position: absolute; inset: 0; z-index: 3; background: linear-gradient(90deg, rgba(244,239,228,.95) 0%, rgba(244,239,228,.82) 38%, rgba(244,239,228,.3) 72%, rgba(244,239,228,.12) 100%); }
+.hero > .wrap { position: relative; z-index: 4; }
 .hero-grid { display: block; }
 .hero-copy { max-width: 40rem; }
 .eyebrow-line { display: flex; align-items: center; gap: 1rem; font-size: .66rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #3a3b40; }
